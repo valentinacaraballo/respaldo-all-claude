@@ -1,0 +1,135 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;background:#000}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;background:#20160f}
+.L{position:absolute;left:0;top:0;transform-origin:0 0}
+#bg{width:1080px;height:1920px;background:url(bg_portones.png) center/cover;transform-origin:540px 900px}
+#rays{position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,236,190,.0) 0 140px,rgba(255,236,190,.10) 140px 220px,rgba(255,236,190,0) 220px 380px);mix-blend-mode:screen;pointer-events:none}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)}
+#dim{position:absolute;inset:0;background:#1a1008}
+.ch{position:absolute;transform-origin:50% 100%}
+#sub{position:absolute;left:70px;right:70px;top:1290px;text-align:center;font-family:'Inter';font-weight:800;font-size:46px;line-height:1.25;color:#fff;letter-spacing:.5px;
+ text-shadow:0 0 4px #000,2px 2px 0 #000,-2px 2px 0 #000,2px -2px 0 #000,-2px -2px 0 #000,0 4px 10px rgba(0,0,0,.6)}
+#wm{position:absolute;right:50px;top:50px;font-family:'Inter';font-weight:700;font-size:26px;color:rgba(255,255,255,.55);text-shadow:0 1px 3px rgba(0,0,0,.5)}
+#src{position:absolute;left:40px;right:440px;bottom:60px;text-align:left;font-family:'Inter';font-weight:600;font-size:22px;color:rgba(255,255,255,.75);text-shadow:0 1px 3px #000}
+#fx{position:absolute;inset:0}
+.title{position:absolute;left:0;right:0;top:120px;text-align:center;transform-origin:50% 0}
+.t1{display:inline-block;font-family:'Anton';font-size:96px;color:#1b1b1b;background:#f6efe0;padding:4px 34px 10px;border:6px solid #1b1b1b;border-radius:14px;line-height:1.05}
+.t2{display:inline-block;margin-top:-6px;font-family:'Anton';font-size:66px;color:#fff;background:#7a1c2b;padding:6px 30px 12px;border:6px solid #1b1b1b;border-radius:12px;transform:rotate(-1.5deg);line-height:1.05}
+</style></head><body>
+<div id="st">
+ <div id="bg" class="L"></div><div id="rays"></div><div id="vig"></div><div id="dim"></div>
+ <svg id="fx" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+ <img id="pocha" class="ch" src="pocha.png">
+ <img id="corn" class="ch" src="cornejo.png">
+ <div id="lab" style="position:absolute;font-family:Inter;font-weight:800;font-size:30px;background:#fff;color:#1b1b1b;border:4px solid #1b1b1b;border-radius:12px;padding:6px 16px;white-space:nowrap"></div>
+ <div id="title" class="title"></div>
+ <div id="wm">@MendozaEnCriollo</div>
+ <div id="sub"></div><div id="src"></div>
+</div>
+<script>
+const K='#1b1208';
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const eo=t=>1-Math.pow(1-cl(t),3);
+const bo=t=>{t=cl(t);const c1=1.7,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2);};
+const $=id=>document.getElementById(id);
+const S=[
+ {d:3.4,sub:['¿EL PARQUE SAN MARTÍN CUMPLIÓ','130 AÑOS Y NADIE TE AVISÓ?'],t:['¿130 AÑOS?','EL PARQUE SAN MARTÍN']},
+ {d:3.8,sub:['NACIÓ EL 6 DE NOVIEMBRE DE 1896,','POR LEY, COMO "PARQUE DEL OESTE".'],src:1},
+ {d:2.9,sub:['LO DISEÑÓ UN PAISAJISTA FRANCÉS:','CARLOS THAYS.'],src:1},
+ {d:3.0,sub:['SON 394 HECTÁREAS DE BOSQUE','EN PLENA CIUDAD.'],src:1},
+ {d:3.2,sub:['RECIÉN EN 1947 PASÓ A LLAMARSE','PARQUE GENERAL SAN MARTÍN.'],src:1},
+ {d:3.4,sub:['Y PARA LOS 130 AÑOS, EL GOBIERNO','PRESENTÓ UN PAQUETE DE OBRAS.'],src:2},
+ {d:3.6,sub:['SENDAS MÁS ANCHAS PARA CAMINAR Y EN BICI,','DE LOS PORTONES AL CERRO DE LA GLORIA.'],src:2},
+ {d:3.0,sub:['UNA ZONA GASTRONÓMICA NUEVA','JUNTO A LA FUENTE DE LOS CONTINENTES.'],src:2},
+ {d:2.4,sub:['Y HASTA VAN A REMODELAR LA CALESITA.'],src:2},
+ {d:3.4,sub:['¿Y VOS? ¿A QUÉ PARTE','DEL PARQUE VAS SIEMPRE?']},
+ {d:2.6,sub:['SI QUERÉS QUE TE SIGA CONTANDO,','SEGUIME.']},
+ {d:1.8,sub:[],end:1},
+];
+let acc=0;S.forEach(s=>{s.s=acc;acc+=s.d});window.TOTAL=acc;window.SCENES=S.map(s=>({s:s.s,d:s.d}));
+const SRC={1:'FUENTE: Gobierno de Mendoza, Prensa · "La historia arquitectónica del Parque General San Martín"',2:'FUENTE: El Sol, 3/2/2026 · presentación de obras por los 130 años del Parque'};
+
+function card(x,y,w,h,inner,sc=1,rot=0){return `<g transform="translate(${x},${y}) rotate(${rot}) scale(${sc})"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="26" fill="#f6efe0" stroke="${K}" stroke-width="8"/>${inner}</g>`;}
+function txt(x,y,s,fs,col='#1b1b1b',font='Anton',extra=''){return `<text x="${x}" y="${y}" text-anchor="middle" font-family="${font}" font-size="${fs}" fill="${col}" ${extra}>${s}</text>`;}
+function tree(x,y,s,c='#3f8f3a'){return `<g transform="translate(${x},${y}) scale(${s})"><rect x="-6" y="0" width="12" height="34" fill="#6b4423" stroke="${K}" stroke-width="4"/><circle cx="0" cy="-10" r="34" fill="${c}" stroke="${K}" stroke-width="5"/><circle cx="-12" cy="-22" r="11" fill="#7cc46a"/></g>`;}
+function fx(i,lt,d){
+ let s='';
+ if(i===1){const p=bo(lt/0.45);
+   s+=card(540,820,560,600,`<path d="M-280,-274 Q-280,-300 -254,-300 L254,-300 Q280,-300 280,-274 L280,-170 L-280,-170Z" fill="#7a1c2b" stroke="${K}" stroke-width="8"/>${txt(0,-205,'NOVIEMBRE',70,'#fff')}${txt(0,90,'6',260)}${txt(0,230,'1896',96,'#7a1c2b')}<circle cx="-170" cy="-300" r="18" fill="${K}"/><circle cx="170" cy="-300" r="18" fill="${K}"/>`,0.4+0.6*p,-4);
+   if(lt>1.4){const q=bo((lt-1.4)/0.4);s+=`<g transform="translate(540,1180) scale(${q}) rotate(3)"><rect x="-330" y="-62" width="660" height="124" rx="16" fill="#2f5d2a" stroke="${K}" stroke-width="7"/><rect x="-312" y="-46" width="624" height="92" rx="10" fill="none" stroke="#f6efe0" stroke-width="4"/>${txt(0,26,'PARQUE DEL OESTE',66,'#f6efe0')}</g>`;}}
+ if(i===2){const p=bo(lt/0.45);let inner=`<rect x="-300" y="-230" width="600" height="460" rx="18" fill="#2b4f7e" stroke="${K}" stroke-width="8"/>`;
+   for(let k=1;k<6;k++)inner+=`<path d="M${-300+k*100},-230 V230" stroke="#9cc3ff" stroke-opacity=".35" stroke-width="3"/>`;
+   for(let k=1;k<5;k++)inner+=`<path d="M-300,${-230+k*92} H300" stroke="#9cc3ff" stroke-opacity=".35" stroke-width="3"/>`;
+   const dr=cl((lt-0.4)/1.4);inner+=`<path d="M-220,150 C-120,-60 0,120 80,-40 S200,-140 230,-170" fill="none" stroke="#f6efe0" stroke-width="10" stroke-linecap="round" stroke-dasharray="900" stroke-dashoffset="${900*(1-dr)}"/>`;
+   [[-160,-120],[-60,20],[120,60],[180,-60],[-200,40],[20,-150]].forEach((q,k)=>{const r=bo((lt-0.5-k*0.12)/0.3);inner+=`<circle cx="${q[0]}" cy="${q[1]}" r="${30*r}" fill="#6fbf5e" stroke="${K}" stroke-width="4"/>`;});
+   s+=`<g transform="translate(540,820) rotate(-3) scale(${0.4+0.6*p})">${inner}</g>`;
+   s+=`<g transform="translate(540,1130) scale(${bo((lt-0.8)/0.35)})"><rect x="-310" y="-46" width="620" height="92" rx="14" fill="#fff" stroke="${K}" stroke-width="6"/>${txt(0,18,'PLANO · CARLOS THAYS',46,'#1b1b1b','Inter','font-weight="800"')}</g>`;}
+ if(i===3){const n=Math.round(394*eo((lt-0.2)/1.5));
+   for(let k=0;k<14;k++){const x=130+(k%7)*137+(k>6?68:0),y=k>6?1090:960;s+=tree(x,y,1.3*bo((lt-0.2-k*0.07)/0.3),k%3?'#3f8f3a':'#4fa043');}
+   s+=card(540,690,620,250,`${txt(0,60,n,190,'#1b1b1b')}`,bo(lt/0.4));
+   s+=`<g transform="translate(540,830) scale(${bo((lt-0.6)/0.3)})"><rect x="-200" y="-40" width="400" height="80" rx="12" fill="#7a1c2b" stroke="${K}" stroke-width="6"/>${txt(0,22,'HECTÁREAS',58,'#fff')}</g>`;}
+ if(i===4){const p=bo(lt/0.4);s+=`<g transform="translate(540,760) scale(${p}) rotate(-2)"><rect x="-330" y="-62" width="660" height="124" rx="16" fill="#2f5d2a" stroke="${K}" stroke-width="7"/>${txt(0,26,'PARQUE DEL OESTE',66,'#f6efe0')}</g>`;
+   if(lt>0.9){const c=cl((lt-0.9)/0.3);s+=`<path d="M210,760 L${210+660*c},760" transform="translate(0,0)" stroke="#d32f2f" stroke-width="18" stroke-linecap="round" style="transform:translateX(-330px)"/>`;}
+   if(lt>1.3){const q=bo((lt-1.3)/0.4);s+=`<g transform="translate(540,${1000-(1-q)*200}) scale(${q}) rotate(2)"><rect x="-400" y="-90" width="800" height="180" rx="18" fill="#2f5d2a" stroke="${K}" stroke-width="8"/>${txt(0,-12,'PARQUE GENERAL',64,'#f6efe0')}${txt(0,62,'SAN MARTÍN',72,'#ffd76a')}</g><g transform="translate(870,890) scale(${bo((lt-1.6)/0.3)}) rotate(10)"><circle r="78" fill="#ffd76a" stroke="${K}" stroke-width="7"/>${txt(0,22,'1947',58,'#1b1b1b')}</g>`;}}
+ if(i===5){const p=bo((lt-0.6)/0.4);s+=`<g transform="translate(540,560) scale(${p}) rotate(-2)"><rect x="-360" y="-70" width="720" height="140" rx="18" fill="#7a1c2b" stroke="${K}" stroke-width="8"/>${txt(0,30,'PAQUETE DE OBRAS',78,'#fff')}</g>`;
+   [[260,700,'🔨'],[820,690,'🚧']].forEach(()=>{});}
+ if(i===6){const p=bo(lt/0.4);let inner=`<rect x="-440" y="-150" width="880" height="300" rx="26" fill="#f6efe0" stroke="${K}" stroke-width="8"/>`;
+   inner+=`<path d="M-340,40 C-150,-60 150,120 340,-20" fill="none" stroke="#c9b89a" stroke-width="44" stroke-linecap="round"/><path d="M-340,40 C-150,-60 150,120 340,-20" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="22 18" stroke-linecap="round"/>`;
+   inner+=`<circle cx="-340" cy="40" r="30" fill="#7a1c2b" stroke="${K}" stroke-width="6"/><circle cx="340" cy="-20" r="30" fill="#2f5d2a" stroke="${K}" stroke-width="6"/>`;
+   inner+=txt(-300,-80,'PORTONES',40,'#7a1c2b')+txt(280,-90,'CERRO DE LA GLORIA',38,'#2f5d2a');
+   const u=cl((lt-0.5)/2.6);const bx=-340+680*u, by=40+(-60)*u+Math.sin(u*Math.PI)*-10;
+   inner+=`<g transform="translate(${bx},${by-40})"><circle r="30" fill="#ffd76a" stroke="${K}" stroke-width="5"/><text y="10" text-anchor="middle" font-family="Anton" font-size="22" fill="#1b1b1b">BICI</text></g>`;
+   inner+=`<g transform="translate(${bx-110},${by-20})"><circle r="26" fill="#9cd3ff" stroke="${K}" stroke-width="5"/><text y="9" text-anchor="middle" font-family="Anton" font-size="18" fill="#1b1b1b">A PIE</text></g>`;
+   s+=`<g transform="translate(540,800) scale(${p})">${inner}</g>`;
+   s+=`<g transform="translate(540,1040) scale(${bo((lt-0.9)/0.35)})"><rect x="-260" y="-44" width="520" height="88" rx="14" fill="#7a1c2b" stroke="${K}" stroke-width="6"/>${txt(0,20,'SENDAS MÁS ANCHAS',54,'#fff')}</g>`;}
+ if(i===7){const p=bo(lt/0.4);let f=`<ellipse cx="0" cy="150" rx="230" ry="42" fill="#7fb7d8" stroke="${K}" stroke-width="7"/><rect x="-26" y="-60" width="52" height="210" fill="#55606b" stroke="${K}" stroke-width="6"/><ellipse cx="0" cy="40" rx="140" ry="26" fill="#6b7680" stroke="${K}" stroke-width="6"/><ellipse cx="0" cy="-70" rx="80" ry="16" fill="#6b7680" stroke="${K}" stroke-width="6"/><path d="M0,-90 L0,-150" stroke="#55606b" stroke-width="16"/>`;
+   for(let k=0;k<6;k++){const a=(k/5)*Math.PI;const ph=(lt*2+k*0.3)%1;f+=`<path d="M${Math.cos(a)*-60},30 Q${Math.cos(a)*-160},-40 ${Math.cos(a)*-230},140" fill="none" stroke="#dff3ff" stroke-width="7" stroke-linecap="round" stroke-dasharray="40 30" stroke-dashoffset="${-ph*70}"/>`;}
+   s+=card(540,800,640,560,`<g transform="translate(0,-10)">${f}</g>`,p,-2);
+   s+=`<g transform="translate(800,1040) scale(${bo((lt-0.8)/0.35)}) rotate(8)"><circle r="92" fill="#ffd76a" stroke="${K}" stroke-width="7"/><path d="M-34,-50 V50 M-46,-50 V-10 Q-34,6 -22,-10 V-50 M30,50 V-50 Q56,-30 44,10 L30,10" fill="none" stroke="#1b1b1b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>`;}
+ if(i===8){const p=bo(lt/0.4);const r=lt*90;let c=`<path d="M-190,-60 L0,-200 L190,-60Z" fill="#7a1c2b" stroke="${K}" stroke-width="8" stroke-linejoin="round"/><rect x="-190" y="-66" width="380" height="26" fill="#ffd76a" stroke="${K}" stroke-width="6"/><rect x="-12" y="-60" width="24" height="230" fill="#c9a24a" stroke="${K}" stroke-width="5"/><ellipse cx="0" cy="190" rx="220" ry="34" fill="#c9a24a" stroke="${K}" stroke-width="7"/>`;
+   for(let k=0;k<3;k++){const a=(r+k*120)*Math.PI/180;const x=Math.sin(a)*150,z=Math.cos(a);const y=60+Math.sin(lt*6+k)*16;c+=`<path d="M${x},-40 L${x},${y}" stroke="${K}" stroke-width="5" opacity="${0.5+0.5*z}"/><g transform="translate(${x},${y})" opacity="${0.55+0.45*z}"><ellipse rx="46" ry="30" fill="${['#e8a33d','#5aa0d8','#e05b5b'][k]}" stroke="${K}" stroke-width="6"/></g>`;}
+   s+=card(540,800,600,560,`<g transform="translate(0,10)">${c}</g>`,p,2);}
+ if(i===9){[[290,'EL LAGO',1.1],[790,'EL CERRO',1.5]].forEach(([x,t,t0],k)=>{const q=bo((lt-t0)/0.35);s+=`<g transform="translate(${x},700) scale(${q}) rotate(${k?4:-4})"><rect x="-200" y="-70" width="400" height="140" rx="18" fill="${k?'#2f5d2a':'#7a1c2b'}" stroke="${K}" stroke-width="8"/>${txt(0,26,t,72,'#fff')}</g>`;});}
+ if(i===10){const q=bo((lt-0.3)/0.4);s+=`<g transform="translate(540,640) scale(${q})"><rect x="-330" y="-120" width="660" height="240" rx="30" fill="#fff" stroke="${K}" stroke-width="6"/><circle cx="-230" cy="-20" r="56" fill="#f6efe0" stroke="${K}" stroke-width="5"/><clipPath id="cc"><circle cx="-230" cy="-20" r="52"/></clipPath><image href="pocha.png" x="-330" y="-90" width="200" height="340" clip-path="url(#cc)"/>${txt(30,-40,'@MendozaEnCriollo',40,'#1b1b1b','Inter','font-weight="800"')}${txt(30,4,'Te cuento todo en criollo',28,'#666','Inter','font-weight="500"')}<rect x="-120" y="40" width="300" height="60" rx="14" fill="${lt>1.4?'#9aa0a6':'#3b82f6'}"/>${txt(30,82,lt>1.4?'Siguiendo':'Seguir',32,'#fff','Inter','font-weight="800"')}</g>`;
+   if(lt>1.2&&lt<1.6){s+=`<circle cx="${570}" cy="${710}" r="${30+80*(lt-1.2)}" fill="none" stroke="#fff" stroke-width="6" opacity="${1-(lt-1.2)/0.4}"/>`;}}
+ if(i===11){s+=`<rect width="1080" height="1920" fill="#160d07"/>${txt(540,930,'@MendozaEnCriollo',74,'#f6efe0','Anton')}${txt(540,1010,'Mendoza, explicada en criollo',36,'#c9b89a','Inter','font-weight="600"')}`;}
+ return s;
+}
+function place(el,x,y,h,o={}){ // x center, y = feet
+  const img=$(el);const ar=img.naturalWidth/img.naturalHeight;const w=h*ar;
+  img.style.width=w+'px';img.style.height=h+'px';img.style.left=(x-w/2)+'px';img.style.top=(y-h)+'px';
+  img.style.transform=`rotate(${o.rot||0}deg) scale(${o.sx||1},${o.sy||1})`;img.style.opacity=o.op??1;img.style.display=o.hide?'none':'block';
+}
+window.render=function(t){
+ let i=S.findIndex(s=>t>=s.s&&t<s.s+s.d);if(i<0)i=S.length-1;const sc=S[i],lt=t-sc.s;
+ const bob=Math.sin(t*4.2)*0.6;
+ // background camera
+ const bg=$('bg');let z=1.0,bx=0,by=0,bl=0,br=1;
+ const cardScene=[1,2,3,4,6,7,8].includes(i);
+ if(i===0){z=1.0+lt*0.03;}
+ else if(cardScene){z=1.15+lt*0.02;bl=7;br=0.75;}
+ else if(i===5){z=1.08+lt*0.02;bx=-30;}
+ else {z=1.12+lt*0.02;}
+ bg.style.transform=`translate(${bx}px,${by}px) scale(${z})`;bg.style.filter=`blur(${bl}px) brightness(${br})`;
+ $('dim').style.opacity= i===11?1:(lt<0.18&&i>0?0.55*(1-lt/0.18):0);
+ // characters
+ if(i===0){const e=eo(lt/0.55);place('pocha',760+(1-e)*500,1880,1180,{rot:bob});}
+ else if([1,2,3,4,6,7,8].includes(i)){place('pocha',900,2010,600,{rot:bob});}
+ else if(i===5){place('pocha',900,2010,600,{rot:bob});}
+ else if(i===9){place('pocha',540,1900,1150,{rot:bob});}
+ else if(i===10){place('pocha',540,1940,1050,{rot:bob});}
+ else place('pocha',0,0,10,{hide:1});
+ if(i===5){const e=eo(lt/0.5);place('corn',320-(1-e)*600,1900,1180,{rot:-bob});const L=$('lab');L.style.display='block';L.innerHTML='Alfredo Cornejo · Gobernador';L.style.left='110px';L.style.top='1500px';L.style.opacity=cl((lt-0.5)/0.3);}
+ else {place('corn',0,0,10,{hide:1});$('lab').style.display='none';}
+ // title
+ const T=$('title');if(sc.t){const p=bo((lt-0.25)/0.4);T.style.display='block';T.style.transform=`scale(${p})`;T.innerHTML=`<div class="t1">${sc.t[0]}</div><br><div class="t2">${sc.t[1]}</div>`;}else T.style.display='none';
+ // subs: chunks evenly
+ const n=sc.sub.length;let h='';if(n){const span=sc.d/n;const k=Math.min(n-1,Math.floor(lt/span));h=sc.sub[k];}
+ $('sub').textContent=h;$('sub').style.top=([0,9,10].includes(i)?1600:1290)+'px';$('sub').style.display=i===11?'none':'block';
+ $('src').textContent=sc.src?SRC[sc.src]:'';
+ $('wm').style.display=i>=10?'none':'block';
+ $('fx').innerHTML=fx(i,lt,sc.d);
+};
+</script></body></html>
