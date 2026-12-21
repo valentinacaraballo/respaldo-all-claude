@@ -1,0 +1,118 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;background:#000}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden}
+#sub{position:absolute;left:0;right:0;top:1380px;text-align:center;font-family:'Inter';font-weight:900;font-size:72px;color:#fff;letter-spacing:1px;
+ text-shadow:0 0 6px #000,3px 3px 0 #000,-3px 3px 0 #000,3px -3px 0 #000,-3px -3px 0 #000}
+#sub b{color:#5fe0c8}
+</style></head><body>
+<div id="st"><svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg><div id="sub"></div></div>
+<script>
+const K='#1d1a1f',SW=9;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const eo=t=>1-Math.pow(1-cl(t),3);
+const bo=t=>{t=cl(t);const c1=1.7,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2);};
+// ---- script: words with times (s) ----
+const LINES=[
+ {t0:0.6,w:['¡EN','MI','ÉPOCA'],k:2},
+ {t0:2.0,w:['ESTO','SE','LLAMABA'],k:-1},
+ {t0:3.2,w:['PARQUE','DEL','OESTE!'],k:0},
+ {t0:5.0,w:['Y','ES','DE','1896,','¿EH?'],k:3},
+ {t0:7.6,w:['AHORA','ME','PONEN','GORRITO…'],k:3},
+ {t0:9.6,w:['¡FELICES','FIESTAS,','IGUAL!'],k:0},
+];
+const WD=0.36; // seconds per word
+function speaking(t){for(const L of LINES){const e=L.t0+L.w.length*WD;if(t>=L.t0&&t<e)return{L,i:Math.floor((t-L.t0)/WD),f:((t-L.t0)/WD)%1};}return null;}
+// ---- background (flat style) ----
+function bg(t){
+ let s=`<rect width="1080" height="1920" fill="#9fd8f0"/>`;
+ s+=`<circle cx="860" cy="330" r="70" fill="#ffe28a"/>`;
+ [[200,300,1],[640,240,.8],[930,520,.7]].forEach(([x,y,k],i)=>{const dx=(t*12*(i+1))%1300-150;s+=`<g transform="translate(${(x+dx)%1300-100},${y}) scale(${k})"><ellipse cx="0" cy="0" rx="90" ry="40" fill="#fff"/><ellipse cx="60" cy="-25" rx="60" ry="40" fill="#fff"/><ellipse cx="-60" cy="-10" rx="50" ry="32" fill="#fff"/></g>`;});
+ // mountains
+ s+=`<path d="M0,900 L160,700 L300,820 L470,620 L640,800 L800,660 L1080,860 L1080,1000 L0,1000Z" fill="#8a9bc4"/><path d="M470,620 L520,680 L490,690 L470,670 L445,690 L425,680Z" fill="#fff"/><path d="M800,660 L840,705 L815,712 L800,698 L780,712 L762,705Z" fill="#fff"/>`;
+ // casa de gobierno flat
+ s+=`<g stroke="${K}" stroke-width="7" stroke-linejoin="round"><rect x="120" y="760" width="840" height="520" fill="#f2e6c9"/><rect x="380" y="720" width="320" height="60" fill="#e8d9b5"/>`;
+ for(let r=0;r<6;r++)for(let c=0;c<10;c++){if(c>=4&&c<=5&&r>=3)continue;s+=`<rect x="${150+c*82}" y="${800+r*70}" width="46" height="44" rx="4" fill="#7aa7c7"/>`;}
+ s+=`<rect x="420" y="1010" width="240" height="270" fill="#e8d9b5"/>`;
+ for(let c=0;c<4;c++)s+=`<rect x="${440+c*56}" y="1030" width="30" height="250" fill="#4b4a55"/>`;
+ s+=`</g>`;
+ s+=`<rect x="0" y="1270" width="1080" height="650" fill="#c9c3b8"/><rect x="0" y="1270" width="1080" height="24" fill="#a59f94"/>`;
+ [[70,1180],[1010,1180]].forEach(([x,y])=>{s+=`<g stroke="${K}" stroke-width="7"><rect x="${x-14}" y="${y}" width="28" height="100" fill="#7a5230"/><circle cx="${x}" cy="${y-30}" r="95" fill="#4caf50"/></g>`;});
+ return s;
+}
+// ---- character rig ----
+function tano(t,o){
+ const sp=speaking(t);
+ const open=sp?Math.abs(Math.sin(sp.f*Math.PI))*(0.6+0.4*Math.sin(sp.i*2.3)):0; // mouth 0..1
+ // blink: every ~2.7s, 0.14s
+ const bph=(t+0.4)%2.7; const blink=bph<0.14?Math.sin(bph/0.14*Math.PI):0; const eyeS=1-0.92*blink;
+ const armUp=o.armUp; const bobY=Math.sin(t*5)*4+(sp?Math.sin(t*14)*3:0);
+ const brow=o.brow; const santa=o.santa;
+ const vest=santa?'#c0392b':'#7b4a2a';
+ let g='';
+ // legs
+ g+=`<rect x="-95" y="420" width="80" height="230" rx="14" fill="#5b5f66"/><rect x="15" y="420" width="80" height="230" rx="14" fill="#5b5f66"/>`;
+ g+=`<ellipse cx="-60" cy="660" rx="72" ry="34" fill="#6b4226"/><ellipse cx="60" cy="660" rx="72" ry="34" fill="#6b4226"/>`;
+ // left arm (holds newspaper) behind body
+ g+=`<g transform="translate(-150,90) rotate(${8+Math.sin(t*3)*2})"><rect x="-38" y="0" width="76" height="250" rx="36" fill="#f3e3c4"/><circle cx="0" cy="262" r="40" fill="#f2b98c"/></g>`;
+ // torso
+ g+=`<path d="M-175,90 Q-195,330 -150,440 L150,440 Q195,330 175,90 Q0,40 -175,90Z" fill="#f3e3c4"/>`;
+ g+=`<path d="M-165,120 Q-185,320 -140,430 L140,430 Q185,320 165,120 L60,110 L0,240 L-60,110Z" fill="${vest}"/>`;
+ g+=`<path d="M-140,410 L140,410" stroke="${santa?'#fff':'#5e3820'}" stroke-width="22" fill="none"/>`;
+ g+=`<path d="M-60,110 L0,240 L60,110" fill="none"/>`;
+ // newspaper
+ g+=`<g transform="translate(-205,250) rotate(-12)"><rect x="-60" y="-110" width="120" height="220" rx="8" fill="#f5f5f5"/>${[...Array(6)].map((_,i)=>`<path d="M-40,${-80+i*30} H40" stroke="#9a9a9a" stroke-width="8"/>`).join('')}</g>`;
+ // right arm (gesture) pivot at shoulder
+ const ra= -10 - armUp*140 + (sp&&armUp>0.5?Math.sin(t*9)*10:0);
+ g+=`<g transform="translate(160,100) rotate(${ra})"><rect x="-38" y="0" width="76" height="240" rx="36" fill="#f3e3c4"/><g transform="translate(0,250)"><circle r="42" fill="#f2b98c"/>${armUp>0.5?`<rect x="-12" y="${-0}" width="24" height="70" rx="12" fill="#f2b98c" transform="rotate(180)"/>`:''}</g></g>`;
+ // neck/head
+ const hy=-190+bobY;
+ g+=`<g transform="translate(0,${hy}) rotate(${Math.sin(t*2.2)*2.5+(sp?Math.sin(t*7)*1.5:0)})">`;
+ g+=`<ellipse cx="-190" cy="40" rx="40" ry="55" fill="#f2b98c"/><ellipse cx="190" cy="40" rx="40" ry="55" fill="#f2b98c"/>`;
+ g+=`<path d="M-185,-110 Q-195,170 -110,230 Q0,290 110,230 Q195,170 185,-110 Q0,-170 -185,-110Z" fill="#f2b98c"/>`;
+ g+=`<path d="M-188,-40 Q-205,40 -175,90 L-150,-20Z M188,-40 Q205,40 175,90 L150,-20Z" fill="#d8d8d8"/>`;
+ // cheeks
+ g+=`<ellipse cx="-115" cy="85" rx="34" ry="20" fill="#f08a7a" opacity=".5"/><ellipse cx="115" cy="85" rx="34" ry="20" fill="#f08a7a" opacity=".5"/>`;
+ // eyes
+ [-72,72].forEach(x=>{g+=`<g transform="translate(${x},14) scale(1,${eyeS})"><ellipse rx="56" ry="60" fill="#fff"/><circle cx="${4}" cy="6" r="24" fill="${K}" stroke="none"/><circle cx="12" cy="-4" r="7" fill="#fff" stroke="none"/></g>`;});
+ // brows (frown)
+ [-1,1].forEach(sg=>{const x=sg*72;g+=`<path d="M${x-sg*62},${-62+brow*12} Q${x},${-92} ${x+sg*58},${-58-brow*18}" fill="none" stroke="#d6d6d6" stroke-width="34" stroke-linecap="round"/>`;});
+ // nose
+ g+=`<ellipse cx="0" cy="80" rx="42" ry="36" fill="#eaa57a"/>`;
+ // mouth
+ const mh=6+open*46;
+ g+=`<ellipse cx="0" cy="${178+mh*0.3}" rx="${44-open*8}" ry="${mh/2+4}" fill="#5a1f1f"/>`;
+ if(open>0.3)g+=`<ellipse cx="0" cy="${186+mh*0.45}" rx="22" ry="${mh/5}" fill="#e07070" stroke="none"/>`;
+ // moustache
+ g+=`<path d="M0,118 C-40,104 -110,112 -150,160 C-120,150 -95,168 -60,158 C-30,150 -12,140 0,136 C12,140 30,150 60,158 C95,168 120,150 150,160 C110,112 40,104 0,118Z" fill="#e2e2e2"/>`;
+ // hat
+ if(!santa){g+=`<path d="M-215,-110 Q-200,-230 0,-240 Q210,-235 225,-120 Q100,-90 -215,-110Z" fill="#55525c"/><ellipse cx="-20" cy="-238" rx="18" ry="14" fill="#55525c"/>`;}
+ else {g+=`<path d="M-200,-120 Q-60,-330 150,-300 Q260,-280 300,-160 L260,-150 Q220,-240 120,-240 Q0,-220 190,-120Z" fill="#d93a32"/><circle cx="300" cy="-150" r="42" fill="#fff"/><rect x="-225" y="-150" width="440" height="66" rx="33" fill="#fff"/>`;}
+ g+=`</g>`;
+ const body=`<g stroke="${K}" stroke-width="${SW}" stroke-linejoin="round" stroke-linecap="round">${g}</g>`;
+ // sticker border: same geometry thick white behind
+ const border=`<g stroke="#fff" stroke-width="44" stroke-linejoin="round" fill="#fff">${g.replace(/fill="[^"]*"/g,'fill="#fff"')}</g>`;
+ return `<g transform="translate(${o.x},${o.y}) scale(${o.s})"><ellipse cx="0" cy="680" rx="230" ry="30" fill="#000" opacity=".15"/>${border}${body}</g>`;
+}
+window.TOTAL=12.2;window.SCENES=[{s:0,d:12.2}];
+window.render=function(t){
+ const ent=eo(t/0.6);
+ const santa=t>=8.4; const poof=t>=8.1&&t<8.7?(t-8.1)/0.6:-1;
+ const armUp=(t>0.5&&t<4.6)?eo((t-0.5)/0.3):(t>=9.6&&t<11.2?eo((t-9.6)/0.3):0);
+ const brow=t<7?1:(t<9.6?0.6:-0.2);
+ let s=bg(t);
+ // title plate
+ const p=bo((t-0.2)/0.4);
+ s+=`<g transform="translate(540,150) scale(${p})"><rect x="-420" y="-80" width="840" height="170" rx="30" fill="#5fe0c8" stroke="${K}" stroke-width="8"/><text x="0" y="-8" text-anchor="middle" font-family="Inter" font-weight="900" font-size="58" fill="${K}">¿Por qué se queja el Tano?</text><text x="0" y="58" text-anchor="middle" font-family="Inter" font-weight="900" font-size="46" fill="#b3261e">Los 130 años del Parque</text></g>`;
+ s+=tano(t,{x:540+(1-ent)*700,y:1000,s:1.05,armUp,brow,santa});
+ // name tag
+ s+=`<g transform="translate(540,1735) scale(${bo((t-0.6)/0.3)})"><rect x="-120" y="-36" width="240" height="72" rx="14" fill="#fff" stroke="${K}" stroke-width="6"/><text y="16" text-anchor="middle" font-family="Inter" font-weight="900" font-size="40" fill="${K}">El Tano</text></g>`;
+ if(poof>=0){const r=60+poof*260;for(let i=0;i<9;i++){const a=i/9*Math.PI*2;s+=`<circle cx="${540+Math.cos(a)*r}" cy="${630+Math.sin(a)*r*0.7}" r="${70*(1-poof)+10}" fill="#fff" stroke="${K}" stroke-width="6" opacity="${1-poof}"/>`;}}
+ s+=`<text x="540" y="1890" text-anchor="middle" font-family="Inter" font-weight="600" font-size="22" fill="${K}" opacity=".6">FUENTE: Gobierno de Mendoza · Ley 19 de 1896</text>`;
+ document.getElementById('s').innerHTML=s;
+ const sp=speaking(t);let h='';
+ if(sp){const L=sp.L;const a=Math.max(0,sp.i-1);const ws=L.w.slice(a,sp.i+1);h=ws.map((w,j)=>(a+j===L.k?`<b>${w}</b>`:w)).join(' ');}
+ document.getElementById('sub').innerHTML=h;
+};
+</script></body></html>
