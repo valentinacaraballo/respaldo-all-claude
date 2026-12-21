@@ -35,17 +35,17 @@ const eo=t=>1-Math.pow(1-cl(t),3);
 const bo=t=>{t=cl(t);const c1=1.7,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2);};
 const $=id=>document.getElementById(id);
 const S=[
- {d:3.4,sub:['¿EL PARQUE SAN MARTÍN CUMPLIÓ','130 AÑOS Y NADIE TE AVISÓ?'],t:['¿130 AÑOS?','EL PARQUE SAN MARTÍN']},
- {d:3.8,sub:['NACIÓ EL 6 DE NOVIEMBRE DE 1896,','POR LEY, COMO "PARQUE DEL OESTE".'],src:1},
- {d:2.9,sub:['LO DISEÑÓ UN PAISAJISTA FRANCÉS:','CARLOS THAYS.'],src:1},
- {d:3.0,sub:['SON 394 HECTÁREAS DE BOSQUE','EN PLENA CIUDAD.'],src:1},
- {d:3.2,sub:['RECIÉN EN 1947 PASÓ A LLAMARSE','PARQUE GENERAL SAN MARTÍN.'],src:1},
- {d:3.4,sub:['Y PARA LOS 130 AÑOS, EL GOBIERNO','PRESENTÓ UN PAQUETE DE OBRAS.'],src:2},
- {d:3.6,sub:['SENDAS MÁS ANCHAS PARA CAMINAR Y EN BICI,','DE LOS PORTONES AL CERRO DE LA GLORIA.'],src:2},
- {d:3.0,sub:['UNA ZONA GASTRONÓMICA NUEVA','JUNTO A LA FUENTE DE LOS CONTINENTES.'],src:2},
- {d:2.4,sub:['Y HASTA VAN A REMODELAR LA CALESITA.'],src:2},
- {d:3.4,sub:['¿Y VOS? ¿A QUÉ PARTE','DEL PARQUE VAS SIEMPRE?']},
- {d:2.6,sub:['SI QUERÉS QUE TE SIGA CONTANDO,','SEGUIME.']},
+ {d:4.9,cs:3.05,sub:['¿EL PARQUE SAN MARTÍN CUMPLIÓ','130 AÑOS Y NADIE TE AVISÓ?'],t:['¿130 AÑOS?','EL PARQUE SAN MARTÍN']},
+ {d:6.2,sub:['NACIÓ EL 6 DE NOVIEMBRE DE 1896,','POR LEY, COMO "PARQUE DEL OESTE".'],src:1},
+ {d:3.15,cs:1.81,sub:['LO DISEÑÓ UN PAISAJISTA FRANCÉS:','CARLOS THAYS.'],src:1},
+ {d:4.15,sub:['SON 394 HECTÁREAS DE BOSQUE','EN PLENA CIUDAD.'],src:1},
+ {d:4.5,sub:['RECIÉN EN 1947 PASÓ A LLAMARSE','PARQUE GENERAL SAN MARTÍN.'],src:1},
+ {d:4.0,sub:['Y PARA LOS 130 AÑOS, EL GOBIERNO','PRESENTÓ UN PAQUETE DE OBRAS.'],src:2},
+ {d:4.95,sub:['SENDAS MÁS ANCHAS PARA CAMINAR Y EN BICI,','DE LOS PORTONES AL CERRO DE LA GLORIA.'],src:2},
+ {d:3.6,sub:['UNA ZONA GASTRONÓMICA NUEVA','JUNTO A LA FUENTE DE LOS CONTINENTES.'],src:2},
+ {d:2.9,sub:['Y HASTA VAN A REMODELAR LA CALESITA.'],src:2},
+ {d:2.85,sub:['¿Y VOS? ¿A QUÉ PARTE','DEL PARQUE VAS SIEMPRE?']},
+ {d:2.8,cs:1.7,sub:['SI QUERÉS QUE TE SIGA CONTANDO,','SEGUIME.']},
  {d:1.8,sub:[],end:1},
 ];
 let acc=0;S.forEach(s=>{s.s=acc;acc+=s.d});window.TOTAL=acc;window.SCENES=S.map(s=>({s:s.s,d:s.d}));
@@ -126,7 +126,7 @@ window.render=function(t){
  // title
  const T=$('title');if(sc.t){const p=bo((lt-0.25)/0.4);T.style.display='block';T.style.transform=`scale(${p})`;T.innerHTML=`<div class="t1">${sc.t[0]}</div><br><div class="t2">${sc.t[1]}</div>`;}else T.style.display='none';
  // subs: chunks evenly
- const n=sc.sub.length;let h='';if(n){const span=sc.d/n;const k=Math.min(n-1,Math.floor(lt/span));h=sc.sub[k];}
+ const n=sc.sub.length;let h='';if(n){const span=sc.d/n;let k=Math.min(n-1,Math.floor(lt/span));if(sc.cs&&n===2)k=lt<sc.cs?0:1;h=sc.sub[k];}
  $('sub').textContent=h;$('sub').style.top=([0,9,10].includes(i)?1600:1290)+'px';$('sub').style.display=i===11?'none':'block';
  $('src').textContent=sc.src?SRC[sc.src]:'';
  $('wm').style.display=i>=10?'none':'block';
