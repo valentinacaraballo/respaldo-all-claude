@@ -1,3 +1,14 @@
 # Respaldo de trabajos con Claude
 
-Copia de seguridad de guiones, descripciones y archivos de proyecto de los videos.
+Copia de seguridad de guiones, descripciones y diseños de los videos. Respaldo del 20/12/2026.
+
+## Video institucional · Plan Provincial de Salud 2024-2030
+- `video-salud-plan-provincial/guion-plan-provincial-salud-2024-2030.md`: guion escena por escena, descripciones para publicar y pendientes.
+
+## Cuentas de redes · Gobierno de Mendoza
+- `cuentas-redes-gobierno/estrategia-5-cuentas-2027.md`: estrategia de las 5 cuentas.
+- `cuentas-redes-gobierno/guia-de-estilo-cuentas-explicativas.md`: guía de estilo.
+- `cuentas-redes-gobierno/cuanta-plata-mendoza/`: identidad visual, las 4 pantallas del video 1 y su guion (`guion-video-1-uva.md`).
+- `cuentas-redes-gobierno/otras-4-cuentas/`: identidad y personajes de Qué Onda Mendoza, Mapa Mendoza, Hecho en Mendoza y Arrancá Mendoza.
+
+Los archivos `.dc.html` son el código de los diseños de Claude.

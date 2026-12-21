@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Video 1 · El dato</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+a{color:#12392B}a:hover{color:#0B261C}
+.guilloche{background-image:repeating-radial-gradient(circle at 90% 20%, rgba(18,57,43,.08) 0 1px, transparent 1px 9px)}
+</style>
+</helmet>
+<div class="guilloche" style="width: 540px; height: 960px; position: relative; overflow: hidden; background-color: #F4EFE1; color: #16130E">
+  <div style="position: absolute; left: 32px; right: 80px; top: 250px; display: flex; flex-direction: column; gap: 14px">
+    <span style="font-weight: 700; font-size: 15px; letter-spacing: 3px; color: #12392B">MENDOZA COSECHÓ</span>
+    <div style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 98px; line-height: .9; color: #12392B; letter-spacing: -1px">13.147.187</div>
+    <div style="display: flex; align-items: center; gap: 12px">
+      <span style="background: #E8A317; color: #16130E; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 40px; line-height: 1; padding: 6px 12px">QUINTALES</span>
+      <span style="font-size: 22px; font-weight: 700">de uva</span>
+    </div>
+    <div style="height: 3px; background: #16130E; margin-top: 18px"></div>
+    <div style="font-size: 20px; line-height: 1.35; font-weight: 600">en la cosecha 2026. Es el dato final del Instituto Nacional de Vitivinicultura.</div>
+  </div>
+
+  <div style="position: absolute; left: 32px; right: 80px; bottom: 300px; display: flex; justify-content: center">
+    <span style="background: #12392B; color: #F4EFE1; font-weight: 700; font-size: 20px; padding: 5px 10px; transform: rotate(-1.5deg); box-shadow: 3px 3px 0 #16130E">trece millones de quintales</span>
+  </div>
+
+  <div style="position: absolute; left: 32px; bottom: 228px">
+    <span style="border: 1.5px solid #12392B; color: #12392B; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px">Fuente: INV · Informe final de cosecha 2026</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":540,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

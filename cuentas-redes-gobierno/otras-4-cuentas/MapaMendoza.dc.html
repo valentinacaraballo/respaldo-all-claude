@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mapa Mendoza</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+a{color:#0E3B5C}a:hover{color:#08263C}
+.topo{background-image:repeating-radial-gradient(ellipse at 80% 20%, rgba(14,59,92,.07) 0 1.5px, transparent 1.5px 22px)}
+</style>
+</helmet>
+<div class="topo" style="width: 1240px; height: 940px; box-sizing: border-box; padding: 52px; background-color: #F4F7F8; color: #0E3B5C; display: flex; flex-direction: column; gap: 32px">
+
+  <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; border-bottom: 3px solid #0E3B5C; padding-bottom: 22px">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 13px; font-weight: 700; letter-spacing: 3px; color: #2E8FBF">CUENTA 3 · EL TERRITORIO</span>
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 76px; line-height: .95; letter-spacing: -2px">Mapa Mendoza</h1>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px; text-align: right; max-width: 380px">
+      <b style="font-size: 18px">@mapamendoza</b>
+      <span style="font-size: 16px; line-height: 1.4">El agua, los ríos, los diques, las rutas, las obras y los 18 departamentos, recorridos sobre el mapa.</span>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 380px 380px 300px; gap: 32px; flex-grow: 1">
+
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <div style="background: #FFFFFF; border-radius: 20px; padding: 8px; box-shadow: 0 10px 0 #DCE5EA">
+        <svg viewBox="0 0 320 300" width="100%" role="img" aria-label="Gota, una gota de agua con casco amarillo, sonríe y señala hacia arriba">
+          <defs>
+            <radialGradient id="gotaVol" cx="38%" cy="40%" r="70%"><stop offset="0" stop-color="#BDE9F8"></stop><stop offset=".55" stop-color="#4FB3D9"></stop><stop offset="1" stop-color="#1F6E99"></stop></radialGradient>
+            <radialGradient id="cascoVol" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#FFE27A"></stop><stop offset="1" stop-color="#E0A800"></stop></radialGradient>
+          </defs>
+          <path d="M28 268 Q90 236 160 250 T300 262 L300 300 L20 300 Z" fill="#C9A27E" opacity=".55"></path>
+          <ellipse cx="160" cy="278" rx="82" ry="12" fill="#0E3B5C" opacity=".18"></ellipse>
+          <path d="M244 150 Q270 118 266 84" fill="none" stroke="#2E8FBF" stroke-width="16" stroke-linecap="round"></path>
+          <path d="M84 196 Q60 214 66 236" fill="none" stroke="#2E8FBF" stroke-width="16" stroke-linecap="round"></path>
+          <path d="M160 34 C200 96 248 140 248 192 A88 82 0 0 1 72 192 C72 140 120 96 160 34 Z" fill="url(#gotaVol)"></path>
+          <ellipse cx="124" cy="150" rx="14" ry="26" fill="#FFFFFF" opacity=".55" transform="rotate(20 124 150)"></ellipse>
+          <path d="M112 104 Q160 62 208 104 L214 116 L106 116 Z" fill="url(#cascoVol)"></path>
+          <rect x="100" y="112" width="120" height="10" rx="5" fill="#E0A800"></rect>
+          <ellipse cx="140" cy="178" rx="10" ry="14" fill="#0E3B5C"></ellipse>
+          <ellipse cx="182" cy="178" rx="10" ry="14" fill="#0E3B5C"></ellipse>
+          <circle cx="143" cy="172" r="4" fill="#FFFFFF"></circle>
+          <circle cx="185" cy="172" r="4" fill="#FFFFFF"></circle>
+          <ellipse cx="120" cy="204" rx="11" ry="6" fill="#F49AA0" opacity=".6"></ellipse>
+          <ellipse cx="202" cy="204" rx="11" ry="6" fill="#F49AA0" opacity=".6"></ellipse>
+          <path d="M146 208 Q161 224 176 208" fill="none" stroke="#0E3B5C" stroke-width="5" stroke-linecap="round"></path>
+          <circle cx="266" cy="78" r="11" fill="#2E8FBF"></circle>
+        </svg>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px">Gota</h2>
+        <p style="margin: 0; font-size: 15px; line-height: 1.45">Una gota de deshielo que bajó de la cordillera y recorrió cada río, dique y acequia de la provincia. Curiosa, entusiasta y viajera. Se pone el <b>casco amarillo</b> cuando el tema es una obra.</p>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 22px">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <h3 style="margin: 0; font-size: 12px; letter-spacing: 3px">CÓMO EXPLICA</h3>
+        <p style="margin: 0; font-size: 14px; line-height: 1.45">Viaja sobre un mapa 3D de la provincia, hace zoom al lugar del que se habla y se mete en la obra, el dique o la ruta. Siempre muestra dónde queda y a cuánta gente le sirve.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <h3 style="margin: 0; font-size: 12px; letter-spacing: 3px">ESTILO · MAQUETA 3D SUAVE</h3>
+        <p style="margin: 0; font-size: 14px; line-height: 1.45">Volumen tipo plastilina, luz suave, colores de cordillera y oasis. Un solo mapa 3D base se reutiliza en todos los videos; encima van fotos reales de las obras.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+        <div style="display: flex; flex-direction: column; gap: 4px"><div style="height: 48px; border-radius: 10px; background: #0E3B5C"></div><span style="font-size: 11px">Andes #0E3B5C</span></div>
+        <div style="display: flex; flex-direction: column; gap: 4px"><div style="height: 48px; border-radius: 10px; background: #4FB3D9"></div><span style="font-size: 11px">Agua #4FB3D9</span></div>
+        <div style="display: flex; flex-direction: column; gap: 4px"><div style="height: 48px; border-radius: 10px; background: #F4F7F8; border: 1.5px solid #0E3B5C; box-sizing: border-box"></div><span style="font-size: 11px">Nieve #F4F7F8</span></div>
+        <div style="display: flex; flex-direction: column; gap: 4px"><div style="height: 48px; border-radius: 10px; background: #C9A27E"></div><span style="font-size: 11px">Tierra #C9A27E</span></div>
+        <div style="display: flex; flex-direction: column; gap: 4px"><div style="height: 48px; border-radius: 10px; background: #4C8C4A"></div><span style="font-size: 11px">Oasis #4C8C4A</span></div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <h3 style="margin: 0; font-size: 12px; letter-spacing: 3px">TIPOGRAFÍA</h3>
+        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px">Space Grotesk · títulos y lugares</span>
+        <span style="font-size: 17px">Inter · textos y datos</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <h3 style="margin: 0; font-size: 12px; letter-spacing: 3px">FORMATOS</h3>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; font-weight: 600">
+          <span style="background: #FFFFFF; border-radius: 999px; padding: 6px 12px">De dónde viene el agua</span>
+          <span style="background: #FFFFFF; border-radius: 999px; padding: 6px 12px">Una ruta de punta a punta</span>
+          <span style="background: #FFFFFF; border-radius: 999px; padding: 6px 12px">El departamento de la semana</span>
+          <span style="background: #FFFFFF; border-radius: 999px; padding: 6px 12px">Obra antes y después</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <h3 style="margin: 0; font-size: 12px; letter-spacing: 3px">PRIMERA PANTALLA · VIDEO 1</h3>
+      <div style="width: 300px; height: 533px; position: relative; overflow: hidden; background: #0E3B5C; border-radius: 4px">
+        <div data-picture-slot style="position: absolute; left: 0; right: 0; top: 0; height: 300px; background: #2A5875; display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px; box-sizing: border-box; font-size: 12px; color: #C7D9E4">Render del mapa 3D base: la cordillera y el río Mendoza</div>
+        <div style="position: absolute; left: 18px; right: 44px; top: 296px; display: flex; flex-direction: column; gap: 8px; color: #F4F7F8">
+          <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1">¿De dónde viene el agua que tomás?</span>
+          <span style="align-self: flex-start; background: #4FB3D9; color: #0E3B5C; font-weight: 700; font-size: 13px; padding: 3px 8px; border-radius: 999px">te llevo hasta el principio</span>
+        </div>
+        <svg viewBox="60 30 200 250" width="78" style="position: absolute; right: 10px; bottom: 84px" aria-hidden="true">
+          <path d="M160 34 C200 96 248 140 248 192 A88 82 0 0 1 72 192 C72 140 120 96 160 34 Z" fill="#4FB3D9"></path>
+          <ellipse cx="124" cy="150" rx="14" ry="26" fill="#FFFFFF" opacity=".5" transform="rotate(20 124 150)"></ellipse>
+          <ellipse cx="140" cy="178" rx="10" ry="14" fill="#0E3B5C"></ellipse>
+          <ellipse cx="182" cy="178" rx="10" ry="14" fill="#0E3B5C"></ellipse>
+          <circle cx="143" cy="172" r="4" fill="#FFFFFF"></circle>
+          <circle cx="185" cy="172" r="4" fill="#FFFFFF"></circle>
+          <path d="M146 208 Q161 224 176 208" fill="none" stroke="#0E3B5C" stroke-width="5" stroke-linecap="round"></path>
+        </svg>
+      </div>
+      <span style="font-size: 12px; line-height: 1.4; color: #3A5A70">El recorrido se arma con datos del Departamento General de Irrigación y Prensa Mendoza.</span>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1240,"height":940}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
