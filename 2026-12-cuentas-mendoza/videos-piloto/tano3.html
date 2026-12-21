@@ -1,0 +1,173 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;background:#000}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden}
+#sub{position:absolute;left:0;right:0;top:1400px;text-align:center;font-family:'Inter';font-weight:900;font-size:80px;color:#fff;letter-spacing:1px;line-height:1.3;
+ text-shadow:0 0 6px #000,4px 4px 0 #000,-4px 4px 0 #000,4px -4px 0 #000,-4px -4px 0 #000}
+#sub b{color:#1d1a1f;background:#ffc93c;padding:0 14px;border-radius:14px;text-shadow:none;box-shadow:6px 6px 0 #1d1a1f;display:inline-block;transform:rotate(-2deg)}
+#src{position:absolute;left:30px;right:30px;bottom:34px;text-align:center;font-family:'Inter';font-weight:700;font-size:21px;color:#fff;opacity:.8;text-shadow:0 1px 3px #000}
+#wm{position:absolute;left:50%;transform:translateX(-50%);bottom:72px;font-family:'Inter';font-weight:900;font-size:24px;color:#ffc93c;background:#8c1c3c;border:3px solid #1d1a1f;border-radius:20px;padding:4px 16px}
+</style></head><body>
+<div id="st"><svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg><div id="sub"></div><div id="wm">@ElDatoCuyano</div><div id="src"></div></div>
+<script>
+const K='#1d1a1f';
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const eo=t=>1-Math.pow(1-cl(t),3);
+const bo=t=>{t=cl(t);const c1=1.7,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2);};
+const MINT='#5fe0c8',RED='#c62828',YEL='#ffd23f';
+const SRC={s:'FUENTE: iProfesional (16/12/2026) · Bichos de Campo (13/12/2026)',p:'FUENTE: Gobierno de Mendoza · Historia arquitectónica del Parque General San Martín',a:'FUENTE: El Sol (1/10/2026) · Memo (26/11/2026)',b:'FUENTE: Memo (26/11/2026) · El Sol (1/12/2026)',c:'FUENTE: El Sol (1/10/2026)'};
+const S=[
+ {d:4.0,bg:'casa',sub:"TODO EL MUNDO PREGUNTA LO MISMO: ¿EL ESTADO VENDIÓ EL SOSNEADO?"},
+ {d:3.6,bg:'dark',sub:"NO. ERA PRIVADO: DESDE 1942 ES DE UNA EMPRESA, SOMINAR.",src:'s'},
+ {d:4.0,bg:'dark',sub:"EN NOVIEMBRE, EMPRESARIOS MENDOCINOS Y MARTÍN VARSAVSKY COMPRARON ESA EMPRESA.",src:'s'},
+ {d:4.6,bg:'rios',sub:"SON UNAS 328.000 HECTÁREAS EN SAN RAFAEL Y SAN CARLOS, DONDE NACEN EL ATUEL Y EL DIAMANTE.",src:'s'},
+ {d:2.0,bg:'legis',sub:"¿Y POR QUÉ HAY POLÉMICA?"},
+ {d:4.2,bg:'dark',sub:"AMBIENTALISTAS Y ASAMBLEAS CUESTIONAN QUE TANTA TIERRA CON AGUA QUEDE EN POCAS MANOS.",src:'s'},
+ {d:4.2,bg:'dark',sub:"LA SENADORA ANABEL FERNÁNDEZ SAGASTI VA A PEDIR INFORMES SOBRE INVERSORES EXTRANJEROS.",src:'s'},
+ {d:4.8,bg:'dark',sub:"SE HABLÓ DE PETER THIEL, PERO NO ESTÁ CONFIRMADO. LOS COMPRADORES DICEN QUE SU PRIORIDAD ES CONSERVAR.",src:'s'},
+ {d:4.0,bg:'casa',sub:"O SEA: NO LO VENDIÓ EL ESTADO, PERO EL DEBATE SIGUE. ¿VOS QUÉ PENSÁS?"},
+ {d:1.8,bg:'end',sub:""}
+];
+let acc=0;S.forEach(s=>{s.s=acc;acc+=s.d;s.w=s.sub?s.sub.split(' '):[]});window.TOTAL=acc;window.SCENES=S.map(s=>({s:s.s,d:s.d}));
+// ---------- backgrounds ----------
+const P={bordo:'#8c1c3c',sol:'#ffc93c',crema:'#fff4e0',tinta:'#1d1a1f',cielo:'#7ec3ea',verde:'#2f7d4f'};
+function sky(t){return `<defs><linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4e9fd9"/><stop offset=".55" stop-color="#9fd3f2"/><stop offset="1" stop-color="#fde7c4"/></linearGradient>
+<linearGradient id="gm1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c6e4"/><stop offset="1" stop-color="#d9def0"/></linearGradient>
+<linearGradient id="gm2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b8fc0"/><stop offset="1" stop-color="#a7b3d6"/></linearGradient>
+<linearGradient id="gm3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a7a6c"/><stop offset="1" stop-color="#b39f85"/></linearGradient>
+<linearGradient id="gsoil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a57a"/><stop offset="1" stop-color="#9b7550"/></linearGradient>
+<radialGradient id="gsun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff7d6"/><stop offset=".5" stop-color="#ffe9a0" stop-opacity=".7"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient></defs>
+<rect width="1080" height="1920" fill="url(#gsky)"/><circle cx="860" cy="360" r="190" fill="url(#gsun)"/><circle cx="860" cy="360" r="60" fill="#fff8de"/>`+
+ [[160,300,1],[640,230,.8],[980,520,.65]].map(([x,y,k],i)=>{const dx=(t*10*(i+1))%1400;return `<g transform="translate(${(x+dx)%1400-160},${y}) scale(${k})" opacity=".95"><path d="M-130,30 Q-140,-10 -95,-15 Q-90,-60 -40,-55 Q-10,-95 40,-70 Q90,-80 100,-30 Q150,-25 140,30Z" fill="#fff"/><path d="M-130,30 Q0,48 140,30 Q130,12 90,15 Q0,30 -100,12Z" fill="#d6e6f3"/></g>`;}).join('');}
+function andes(base){ // layered Andes with snow + facets
+ let s='';
+ s+=`<path d="M0,${base-260} L90,${base-330} L170,${base-300} L260,${base-420} L330,${base-380} L420,${base-470} L520,${base-360} L600,${base-410} L700,${base-500} L790,${base-400} L880,${base-440} L980,${base-360} L1080,${base-400} L1080,${base} L0,${base}Z" fill="url(#gm1)"/>`;
+ // main range
+ const pk=[[0,base-180],[110,base-300],[200,base-250],[330,base-430],[420,base-360],[520,base-300],[640,base-470],[720,base-400],[800,base-330],[930,base-420],[1080,base-280]];
+ let d=`M0,${base}`;pk.forEach(p=>d+=` L${p[0]},${p[1]}`);d+=` L1080,${base}Z`;s+=`<path d="${d}" fill="url(#gm2)"/>`;
+ // shadow facets + snow
+ for(let i=1;i<pk.length-1;i++){const [x,y]=pk[i];if(pk[i-1][1]<y||pk[i+1][1]<y)continue;const nx=pk[i+1][0],ny=pk[i+1][1];
+   s+=`<path d="M${x},${y} L${(x+nx)/2+10},${(y+ny)/2+40} L${x+20},${base} L${x-10},${base}Z" fill="#5f6f9c" opacity=".45"/>`;
+   s+=`<path d="M${x},${y} L${x-38},${y+50} L${x-18},${y+44} L${x-6},${y+62} L${x+10},${y+46} L${x+28},${y+58} L${x+44},${y+44}Z" fill="#fff"/><path d="M${x},${y} L${x+10},${y+46} L${x+28},${y+58} L${x+44},${y+44}Z" fill="#dfe6f5"/>`;}
+ // foothills (precordillera)
+ s+=`<path d="M0,${base-60} Q140,${base-150} 300,${base-90} Q460,${base-170} 640,${base-80} Q820,${base-150} 1080,${base-70} L1080,${base+10} L0,${base+10}Z" fill="url(#gm3)"/>`;
+ s+=`<path d="M0,${base-20} Q260,${base-70} 520,${base-30} Q800,${base-80} 1080,${base-25} L1080,${base+20} L0,${base+20}Z" fill="#9a8a70" opacity=".6"/>`;
+ return s;}
+function vineyard(x0,x1,y0,y1,t){
+ let s=`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="url(#gsoil)"/>`;
+ const vx=(x0+x1)/2;
+ for(let r=-7;r<=7;r++){const xt=vx+r*10, xb=vx+r*230;
+   s+=`<path d="M${xt},${y0} L${xb},${y1+200}" stroke="#7a5a3a" stroke-width="3" opacity=".35"/>`;}
+ const items=[];
+ for(let r=-7;r<=7;r++)for(let k=0;k<26;k++){const u=Math.pow((k+1)/26,1.8);items.push([r,u]);}
+ items.sort((a,b)=>a[1]-b[1]);
+ items.forEach(([r,u])=>{const xt=vx+r*10, xb=vx+r*230;const x=xt+(xb-xt)*u, y=y0+(y1+200-y0)*u;if(y>y1+60||x<x0-80||x>x1+80)return;const sc=0.12+u*1.25;const sw=Math.sin(t*1.5+r+u*9)*2;
+   s+=`<g transform="translate(${x},${y}) scale(${sc})"><path d="M0,0 L0,-50" stroke="#5b3a1e" stroke-width="8"/><ellipse cx="${sw}" cy="-66" rx="74" ry="34" fill="#3f8a3a"/><ellipse cx="${-18+sw}" cy="-76" rx="24" ry="14" fill="#62b351"/><ellipse cx="${22+sw}" cy="-58" rx="20" ry="12" fill="#2d6a2b"/>${u>.35?`<g fill="#5b2a6e"><circle cx="-8" cy="-42" r="7"/><circle cx="4" cy="-42" r="7"/><circle cx="-2" cy="-32" r="7"/></g>`:''}</g>`;});
+ return s;}
+
+function bgCasa(t){let s=sky(t)+andes(1000);
+ s+=`<g stroke="${K}" stroke-width="7" stroke-linejoin="round"><rect x="120" y="760" width="840" height="520" fill="#f2e6c9"/><rect x="380" y="720" width="320" height="60" fill="#e8d9b5"/>`;
+ for(let r=0;r<6;r++)for(let c=0;c<10;c++){if(c>=4&&c<=5&&r>=3)continue;s+=`<rect x="${150+c*82}" y="${800+r*70}" width="46" height="44" rx="4" fill="#7aa7c7"/>`;}
+ s+=`<rect x="420" y="1010" width="240" height="270" fill="#e8d9b5"/>`;for(let c=0;c<4;c++)s+=`<rect x="${440+c*56}" y="1030" width="30" height="250" fill="#4b4a55"/>`;
+ // banderas estandarte
+ [[300,600],[780,600]].forEach(([x,y],k)=>{const w=Math.sin(t*3+k)*6;s+=`<path d="M${x},${y} L${x},${y+170}" stroke-width="8"/><path d="M${x},${y+6} Q${x+50},${y+w} ${x+100},${y+6} L${x+100},${y+60} Q${x+50},${y+54+w} ${x},${y+60}Z" fill="#74acdf"/><path d="M${x},${y+26} Q${x+50},${y+20+w} ${x+100},${y+26} L${x+100},${y+40} Q${x+50},${y+34+w} ${x},${y+40}Z" fill="#fff" stroke-width="0"/>`;});
+ s+=`</g><rect x="0" y="1270" width="1080" height="650" fill="#c9c3b8"/><rect x="0" y="1270" width="1080" height="24" fill="#a59f94"/>`;
+ [[70,1180],[1010,1180]].forEach(([x,y])=>{s+=`<g stroke="${K}" stroke-width="7"><rect x="${x-14}" y="${y}" width="28" height="100" fill="#7a5230"/><circle cx="${x}" cy="${y-30}" r="95" fill="#4caf50"/></g>`;});
+ return s;}
+function bgLegis(t){let s=`<rect width="1080" height="1920" fill="#7b4a2e"/>`;
+ s+=`<g stroke="${K}" stroke-width="6">`;for(let c=0;c<6;c++)s+=`<rect x="${20+c*178}" y="300" width="150" height="620" rx="8" fill="#8f5a38"/><rect x="${45+c*178}" y="330" width="100" height="250" rx="6" fill="#9f6a46"/>`;
+ s+=`<rect x="0" y="240" width="1080" height="60" fill="#e8dfc9"/>`;for(let c=0;c<14;c++)s+=`<rect x="${10+c*78}" y="190" width="22" height="50" fill="#e8dfc9"/>`;
+ s+=`<rect x="0" y="150" width="1080" height="44" fill="#e8dfc9"/>`;
+ // chandelier
+ const sw=Math.sin(t*1.5)*3;s+=`<g transform="translate(540,0) rotate(${sw})"><path d="M0,0 V110" /><ellipse cx="0" cy="130" rx="110" ry="30" fill="#e6b84a"/>${[-90,-45,0,45,90].map(x=>`<circle cx="${x}" cy="118" r="12" fill="#fff6c8"/>`).join('')}</g>`;
+ // bancas
+ for(let r=0;r<3;r++){const y=1000+r*150;s+=`<rect x="${60-r*40}" y="${y}" width="${960+r*80}" height="110" rx="12" fill="#5e3622"/>`;for(let c=0;c<7;c++)s+=`<rect x="${110-r*40+c*(140+r*12)}" y="${y+20}" width="70" height="34" rx="6" fill="#2e2e36"/>`;}
+ s+=`<rect x="360" y="880" width="360" height="110" rx="10" fill="#4e2c18"/><rect x="0" y="1450" width="1080" height="470" fill="#b2242f"/><path d="M0,1470 H1080" stroke-width="6" stroke="#8e1b25"/>`;
+ s+=`</g>`;
+ // flags
+ s+=`<g stroke="${K}" stroke-width="6"><path d="M860,520 V880"/><path d="M860,525 Q920,510 980,525 L980,640 Q920,625 860,640Z" fill="#74acdf"/><path d="M860,563 Q920,548 980,563 L980,602 Q920,587 860,602Z" fill="#fff" stroke-width="0"/></g>`;
+ return s;}
+function bgDark(t){let s=`<rect width="1080" height="1920" fill="#14161f"/><g transform="translate(540,900) rotate(${t*8})">`;for(let i=0;i<12;i++){const a=i*30*Math.PI/180,b=(i*30+12)*Math.PI/180;s+=`<path d="M0,0 L${Math.cos(a)*1800},${Math.sin(a)*1800} L${Math.cos(b)*1800},${Math.sin(b)*1800}Z" fill="#1d2130"/>`;}return s+'</g>';}
+function bgSplit(t){let s=sky(t)+`<g clip-path="url(#cr)"><clipPath id="cr"><rect x="540" width="540" height="1920"/></clipPath>${andes(1000)}${vineyard(540,1080,1000,1920,t)}</g>`;
+ s+=`<rect width="540" height="1920" fill="#203a6b"/><g opacity=".25">${[...Array(30)].map((_,i)=>`<circle cx="${(i*97)%540}" cy="${(i*233)%1920}" r="2" fill="#fff"/>`).join('')}</g>`;
+ s+=`<g stroke="#e9eef7" stroke-width="10" fill="none" stroke-linejoin="round" transform="translate(270,600)"><path d="M-110,600 L0,0 L110,600 M-70,400 H70 M-48,260 H48 M-130,120 H130 M-90,400 L48,260 M90,400 L-48,260 M-70,400 L-110,600 M70,400 L110,600"/></g>`;
+ s+=`<path d="M-40,740 Q130,800 270,720 Q410,800 580,740" stroke="#e9eef7" stroke-width="5" fill="none"/>`;
+ const fl=(Math.sin(t*9)>0.6)?1:0.3;s+=`<path d="M300,560 L260,640 L290,640 L250,720" stroke="#ffc93c" stroke-width="10" fill="none" opacity="${fl}"/>`;
+ s+=`<rect x="532" width="16" height="1920" fill="${K}"/>`;return s;}
+
+function bgParque(t){let s=sky(t)+andes(1000);
+ s+=`<rect x="0" y="1000" width="1080" height="920" fill="#9ccf6a"/><path d="M420,1000 L660,1000 L1000,1920 L80,1920Z" fill="#8d8f96"/><path d="M540,1000 L540,1920" stroke="#ffc93c" stroke-width="10" stroke-dasharray="60 50"/>`;
+ [[-1],[1]].forEach(([sg])=>{for(let k=0;k<6;k++){const u=Math.pow((k+1)/6,1.5);const x=540+sg*(130+u*520),y=1000+u*800,sc=.25+u*1.1;s+=`<g transform="translate(${x},${y}) scale(${sc})"><path d="M0,0 Q-6,-160 4,-300" stroke="#7a5a3a" stroke-width="16" fill="none"/>${[...Array(7)].map((_,j)=>{const a=-160+j*45;return `<path d="M4,-300 q${Math.cos(a*Math.PI/180)*70},${Math.sin(a*Math.PI/180)*40-20} ${Math.cos(a*Math.PI/180)*150},${Math.sin(a*Math.PI/180)*80+30}" stroke="#2f7d3a" stroke-width="18" fill="none" stroke-linecap="round"/>`}).join('')}</g>`;}});
+ // portones
+ s+=`<g stroke="${K}" stroke-width="6" stroke-linejoin="round"><rect x="250" y="700" width="90" height="330" fill="#e9c9a9"/><rect x="740" y="700" width="90" height="330" fill="#e9c9a9"/><rect x="265" y="740" width="60" height="250" fill="#2a2a30"/><rect x="755" y="740" width="60" height="250" fill="#2a2a30"/>`;
+ s+=`<path d="M340,760 Q540,560 740,760" fill="none" stroke="#2a2a30" stroke-width="22"/><path d="M340,760 Q540,560 740,760" fill="none" stroke="#e0b341" stroke-width="8"/><ellipse cx="540" cy="650" rx="44" ry="56" fill="#e0b341"/>`;
+ s+=`<path d="M500,600 L470,575 L520,590 L540,560 L560,590 L610,575 L580,600Z" fill="#2a2a30"/>`;
+ [295,785].forEach(x=>{s+=`<rect x="${x-20}" y="640" width="40" height="60" rx="6" fill="#2a2a30"/><path d="M${x-26},640 L${x},612 L${x+26},640Z" fill="#e0b341"/>`;});
+ for(let k=0;k<6;k++){s+=`<path d="M${20+k*40},780 V1000 M${800+k*45},780 V1000" stroke="#2a2a30" stroke-width="8"/>`;}
+ s+=`<path d="M0,800 H250 M830,800 H1080" stroke="#e0b341" stroke-width="6"/><rect x="0" y="990" width="250" height="40" fill="#e9c9a9"/><rect x="830" y="990" width="250" height="40" fill="#e9c9a9"/></g>`;
+ return s;}
+function bgParque2(t){let s=sky(t)+andes(900);s+=`<rect x="0" y="900" width="1080" height="1020" fill="#8cc560"/>`;
+ for(let k=0;k<40;k++){const u=Math.pow(((k*37)%40)/40,1.3);const x=(k*211)%1080,y=930+u*900,sc=.3+u*1.0;s+=`<g transform="translate(${x},${y}) scale(${sc})"><rect x="-10" y="-10" width="20" height="60" fill="#6b4626"/><circle cx="0" cy="-40" r="56" fill="${k%3?'#3f8a3a':'#5fae4a'}"/><circle cx="-18" cy="-58" r="20" fill="#86cf6a" opacity=".7"/></g>`;}
+ return s;}
+
+function bgRios(t){let s=sky(t)+andes(1080);s+=`<rect x="0" y="1080" width="1080" height="840" fill="#b8a27c"/>`;
+ [[300,'#4aa3df','ATUEL'],[720,'#3b8fd0','DIAMANTE']].forEach(([x,c,n],k)=>{let d=`M${x},700`;for(let j=1;j<=12;j++){d+=` Q${x+Math.sin(j*1.3+k)*120},${700+j*100-50} ${x+Math.sin(j*0.9+k)*90},${700+j*100}`;}
+   const off=(t*80)%60;s+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="34" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#bfe6ff" stroke-width="6" stroke-dasharray="20 40" stroke-dashoffset="${-off}" stroke-linecap="round"/>`;
+   s+=`<g transform="translate(${x},660)"><rect x="-110" y="-30" width="220" height="56" rx="28" fill="#fff" stroke="${K}" stroke-width="5"/><text y="12" text-anchor="middle" font-family="Inter" font-weight="900" font-size="30" fill="${K}">RÍO ${n}</text></g>`;});
+ return s;}
+function bgEnd(){return `<rect width="1080" height="1920" fill="#101218"/>`;}
+// ---------- characters (generated stickers + coded face) ----------
+const CH={tano:{src:'tano.png',w:841,h:1512,skin:'#fdb074',eyes:[[355,425,66,62],[548,425,63,62]],mouth:[470,676]},
+ fayad:{src:'fayad.png',w:351,h:952,skin:'#feb77e',eyes:[[123,268,40,40],[229,268,40,40]]}};
+const ENV=[0.0, 0.0, 0.0, 0.0, 0.759, 0.782, 0.69, 0.485, 0.191, 0.15, 0.489, 0.77, 0.95, 0.998, 0.908, 0.693, 0.39, 0.047, 0.283, 0.551, 0.721, 0.777, 0.72, 0.573, 0.369, 0.147, 0.063, 0.29, 0.513, 0.692, 0.788, 0.777, 0.647, 0.409, 0.094, 0.255, 0.582, 0.837, 0.979, 0.985, 0.854, 0.608, 0.288, 0.054, 0.367, 0.606, 0.74, 0.76, 0.674, 0.508, 0.297, 0.082, 0.131, 0.365, 0.582, 0.741, 0.808, 0.759, 0.592, 0.325, 0.008, 0.358, 0.669, 0.894, 0.995, 0.958, 0.789, 0.516, 0.186, 0.151, 0.443, 0.65, 0.747, 0.733, 0.62, 0.439, 0.227, 0.024, 0.204, 0.441, 0.647, 0.783, 0.816, 0.729, 0.527, 0.232, 0.113, 0.458, 0.748, 0.938, 0.997, 0.918, 0.714, 0.42, 0.084, 0.242, 0.509, 0.682, 0.743, 0.697, 0.561, 0.37, 0.164, 0.041, 0.28, 0.516, 0.707, 0.815, 0.812, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.729, 0.653, 0.499, 0.301, 0.111, 0.112, 0.358, 0.588, 0.759, 0.836, 0.795, 0.633, 0.366, 0.031, 0.323, 0.642, 0.876, 0.988, 0.962, 0.803, 0.541, 0.219, 0.112, 0.401, 0.608, 0.711, 0.704, 0.602, 0.434, 0.243, 0.05, 0.188, 0.437, 0.656, 0.804, 0.846, 0.767, 0.568, 0.274, 0.075, 0.425, 0.723, 0.923, 0.993, 0.924, 0.731, 0.447, 0.119, 0.201, 0.466, 0.641, 0.708, 0.671, 0.547, 0.368, 0.196, 0.017, 0.267, 0.515, 0.719, 0.838, 0.844, 0.726, 0.493, 0.175, 0.181, 0.522, 0.795, 0.956, 0.984, 0.875, 0.65, 0.349, 0.021, 0.284, 0.522, 0.662, 0.696, 0.629, 0.488, 0.317, 0.142, 0.09, 0.348, 0.591, 0.774, 0.862, 0.83, 0.673, 0.408, 0.072, 0.287, 0.613, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.169, 0.43, 0.662, 0.821, 0.874, 0.802, 0.608, 0.315, 0.035, 0.39, 0.695, 0.904, 0.984, 0.927, 0.745, 0.471, 0.152, 0.162, 0.424, 0.6, 0.672, 0.642, 0.53, 0.384, 0.231, 0.01, 0.251, 0.511, 0.728, 0.859, 0.874, 0.763, 0.533, 0.216, 0.142, 0.488, 0.768, 0.939, 0.977, 0.88, 0.667, 0.376, 0.055, 0.244, 0.479, 0.622, 0.661, 0.604, 0.474, 0.355, 0.175, 0.066, 0.335, 0.59, 0.786, 0.885, 0.861, 0.711, 0.449, 0.112, 0.249, 0.58, 0.83, 0.962, 0.958, 0.822, 0.582, 0.279, 0.037, 0.318, 0.524, 0.633, 0.641, 0.56, 0.444, 0.316, 0.111, 0.147, 0.42, 0.664, 0.836, 0.899, 0.836, 0.647, 0.357, 0.006, 0.353, 0.664, 0.881, 0.971, 0.925, 0.755, 0.492, 0.182, 0.124, 0.382, 0.558, 0.634, 0.612, 0.51, 0.424, 0.267, 0.039, 0.232, 0.504, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.205, 0.437, 0.581, 0.625, 0.577, 0.495, 0.394, 0.21, 0.039, 0.319, 0.586, 0.794, 0.904, 0.891, 0.747, 0.489, 0.154, 0.21, 0.546, 0.803, 0.944, 0.95, 0.826, 0.597, 0.305, 0.003, 0.277, 0.482, 0.593, 0.607, 0.535, 0.484, 0.355, 0.144, 0.122, 0.406, 0.663, 0.847, 0.921, 0.867, 0.684, 0.397, 0.046, 0.315, 0.631, 0.855, 0.955, 0.92, 0.761, 0.51, 0.21, 0.088, 0.341, 0.516, 0.595, 0.581, 0.535, 0.465, 0.305, 0.071, 0.209, 0.494, 0.735, 0.889, 0.925, 0.83, 0.611, 0.298, 0.062, 0.415, 0.707, 0.895, 0.953, 0.878, 0.688, 0.419, 0.118, 0.167, 0.396, 0.54, 0.588, 0.548, 0.535, 0.435, 0.247, 0.009, 0.299, 0.578, 0.799, 0.921, 0.917, 0.781, 0.528, 0.195, 0.17, 0.509, 0.772, 0.922, 0.938, 0.826, 0.609, 0.328, 0.03, 0.239, 0.44, 0.553, 0.572, 0.563, 0.525, 0.395, 0.18, 0.095, 0.39, 0.658, 0.854, 0.94, 0.895, 0.719, 0.436, 0.087, 0.275, 0.595, 0.826, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.48, 0.733, 0.899, 0.946, 0.86, 0.647, 0.338, 0.021, 0.376, 0.673, 0.868, 0.935, 0.871, 0.694, 0.437, 0.146, 0.131, 0.355, 0.498, 0.551, 0.579, 0.575, 0.476, 0.285, 0.023, 0.277, 0.567, 0.8, 0.933, 0.94, 0.812, 0.565, 0.235, 0.129, 0.471, 0.739, 0.896, 0.923, 0.822, 0.617, 0.348, 0.06, 0.201, 0.399, 0.512, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.558, 0.795, 0.912, 0.898, 0.762, 0.535, 0.258, 0.022, 0.263, 0.433, 0.517, 0.582, 0.612, 0.547, 0.386, 0.141, 0.157, 0.462, 0.727, 0.906, 0.964, 0.886, 0.681, 0.377, 0.02, 0.336, 0.636, 0.838, 0.914, 0.861, 0.695, 0.451, 0.171, 0.097, 0.316, 0.458, 0.527, 0.612, 0.614, 0.518, 0.325, 0.057, 0.251, 0.552, 0.797, 0.942, 0.959, 0.84, 0.6, 0.274, 0.088, 0.431, 0.704, 0.868, 0.904, 0.814, 0.622, 0.364, 0.087, 0.166, 0.359, 0.472, 0.572, 0.635, 0.607, 0.478, 0.256, 0.032, 0.347, 0.638, 0.858, 0.966, 0.941, 0.782, 0.511, 0.168, 0.193, 0.519, 0.76, 0.885, 0.881, 0.758, 0.543, 0.278, 0.008, 0.226, 0.393, 0.497, 0.612, 0.649, 0.589, 0.427, 0.178, 0.126, 0.442, 0.718, 0.908, 0.977, 0.91, 0.713, 0.414, 0.061, 0.295, 0.598, 0.805, 0.89, 0.847, 0.694, 0.461, 0.193, 0.066, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.313, 0.047, 0.39, 0.666, 0.837, 0.882, 0.803, 0.623, 0.378, 0.112, 0.132, 0.321, 0.455, 0.597, 0.67, 0.647, 0.52, 0.296, 0.002, 0.321, 0.623, 0.854, 0.973, 0.959, 0.809, 0.545, 0.207, 0.152, 0.479, 0.724, 0.856, 0.861, 0.75, 0.547, 0.295, 0.035, 0.191, 0.354, 0.514, 0.64, 0.685, 0.63, 0.469, 0.217, 0.094, 0.418, 0.705, 0.907, 0.987, 0.93, 0.742, 0.45, 0.1, 0.253, 0.558, 0.77, 0.862, 0.83, 0.688, 0.469, 0.213, 0.036, 0.242, 0.402, 0.569, 0.675, 0.691, 0.602, 0.408, 0.131, 0.192, 0.513, 0.78, 0.948, 0.987, 0.888, 0.664, 0.349, 0.006, 0.349, 0.627, 0.803, 0.856, 0.789, 0.621, 0.388, 0.134, 0.101, 0.284, 0.466, 0.62, 0.703, 0.687, 0.562, 0.337, 0.038, 0.292, 0.604, 0.846, 0.977, 0.973, 0.833, 0.577, 0.245, 0.111, 0.437, 0.686, 0.824, 0.838, 0.738, 0.548, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.946, 0.767, 0.484, 0.139, 0.212, 0.517, 0.733, 0.832, 0.81, 0.68, 0.473, 0.229, 0.009, 0.207, 0.408, 0.587, 0.704, 0.728, 0.643, 0.45, 0.17, 0.159, 0.489, 0.766, 0.945, 0.995, 0.906, 0.691, 0.384, 0.033, 0.307, 0.587, 0.767, 0.828, 0.771, 0.615, 0.396, 0.153, 0.072, 0.27, 0.475, 0.641, 0.734, 0.725, 0.604, 0.379, 0.076, 0.261, 0.582, 0.834, 0.976, 0.984, 0.854, 0.607, 0.281, 0.071, 0.396, 0.646, 0.789, 0.813, 0.723, 0.546, 0.318, 0.081, 0.127, 0.339, 0.54, 0.69, 0.754, 0.711, 0.554, 0.299, 0.022, 0.363, 0.669, 0.892, 0.995, 0.959, 0.79, 0.515, 0.177, 0.171, 0.475, 0.694, 0.799, 0.786, 0.668, 0.474, 0.243, 0.015, 0.193, 0.41, 0.602, 0.73, 0.764, 0.684, 0.493, 0.211, 0.124, 0.462, 0.748, 0.938, 0.999, 0.921, 0.716, 0.417, 0.072, 0.266, 0.546, 0.729, 0.797, 0.75, 0.606, 0.4, 0.17, 0.046, 0.263, 0.481, 0.66, 0.763, 0.762, 0.646, 0.421, 0.116, 0.228, 0.557, 0.819, 0.972, 0.99, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.711, 0.785, 0.749, 0.596, 0.34, 0.016, 0.331, 0.646, 0.879, 0.993, 0.968, 0.809, 0.543, 0.212, 0.13, 0.433, 0.653, 0.765, 0.76, 0.653, 0.471, 0.253, 0.037, 0.18, 0.41, 0.614, 0.754, 0.797, 0.724, 0.535, 0.252, 0.087, 0.432, 0.727, 0.928, 1.0, 0.932, 0.737, 0.447, 0.109, 0.224, 0.503, 0.69, 0.764, 0.727, 0.595, 0.401, 0.183, 0.024, 0.253, 0.483, 0.675, 0.789, 0.797, 0.686, 0.463, 0.156, 0.192, 0.529, 0.8, 0.964, 0.993, 0.884, 0.657, 0.348, 0.007, 0.312, 0.563, 0.715, 0.753, 0.684, 0.532, 0.33, 0.119, 0.092, 0.329, 0.555, 0.729, 0.814, 0.786, 0.637, 0.382, 0.055, 0.297, 0.62, 0.862, 0.986, 0.973, 0.825, 0.569, 0.246, 0.091, 0.391, 0.612, 0.728, 0.732, 0.635, 0.466, 0.261, 0.063, 0.164, 0.406, 0.624, 0.776, 0.828, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
+function speakAmp(t,sc,lt){{const fi=Math.floor(t*30);const v=(ENV[fi]||0)*0.6+(ENV[fi-1]||0)*0.4;return v<0.12?0:Math.min(1,v);}
+if(!sc.w.length||sc.bg==='end')return 0;const wd=(sc.d-0.4)/sc.w.length;if(lt>sc.d-0.3)return 0;const f=(lt/wd)%1;return Math.abs(Math.sin(f*Math.PI))*(0.55+0.45*Math.sin(Math.floor(lt/wd)*2.1));}
+function chr(id,x,y,h,o={}){const c=CH[id];const sc=h/c.h;let ov='';
+ const bph=(o.t+(o.off||0))%2.9;const bl=bph<0.15?Math.sin(bph/0.15*Math.PI):0;
+ if(bl>0.02)c.eyes.forEach(([cx,cy,rx,ry],k)=>{const hg=(2*ry+10)*bl;ov+=`<clipPath id="c${id}${k}"><ellipse cx="${cx}" cy="${cy}" rx="${rx+4}" ry="${ry+4}"/></clipPath><g clip-path="url(#c${id}${k})"><rect x="${cx-rx-8}" y="${cy-ry-6}" width="${2*rx+16}" height="${hg}" fill="${c.skin}"/><rect x="${cx-rx-8}" y="${cy-ry-6+hg-6}" width="${2*rx+16}" height="8" fill="${K}"/></g>`;});
+ if(c.mouth&&o.amp>0.08){const[mx,my]=c.mouth;const a=o.amp;ov+=`<ellipse cx="${mx}" cy="${my+a*8}" rx="${30+a*6}" ry="${4+a*24}" fill="#4a1414" stroke="${K}" stroke-width="5"/>${a>0.4?`<ellipse cx="${mx}" cy="${my+a*20}" rx="16" ry="${a*7}" fill="#e07070"/>`:''}`;}
+ const rot=o.rot||0, fl=o.flip?-1:1, sq=o.sq||1;
+ return `<g transform="translate(${x},${y}) rotate(${rot}) scale(${fl*sc*(2-sq)},${sc*sq}) translate(${-c.w/2},${-c.h})"><ellipse cx="${c.w/2}" cy="${c.h-6}" rx="${c.w*0.36}" ry="${c.h*0.025}" fill="#000" opacity=".2"/><image href="${c.src}" width="${c.w}" height="${c.h}"/>${ov}</g>`;}
+// ---------- UI ----------
+function plate(y,a,b,p){const w=Math.max(a.length,(b||'').length*0.8)*30+140;return `<g transform="translate(540,${y}) rotate(-2) scale(${p})"><rect x="${-w/2+10}" y="-62" width="${w}" height="${b?160:110}" rx="24" fill="${K}"/><rect x="${-w/2}" y="-72" width="${w}" height="${b?160:110}" rx="24" fill="${P.crema}" stroke="${K}" stroke-width="7"/><g transform="translate(${-w/2+30},-72)"><rect x="0" y="-26" width="210" height="46" rx="12" fill="${P.bordo}" stroke="${K}" stroke-width="5"/><text x="105" y="6" text-anchor="middle" font-family="Inter" font-weight="900" font-size="26" fill="${P.sol}" letter-spacing="2">EL DATO</text></g><text x="0" y="${b?-2:4}" dominant-baseline="middle" text-anchor="middle" font-family="Inter" font-weight="900" font-size="56" fill="${K}">${a}</text>${b?`<text x="0" y="56" text-anchor="middle" font-family="Inter" font-weight="900" font-size="40" fill="${P.bordo}">${b}</text>`:''}</g>`;}
+function tag(x,y,t,p){const w=t.length*17+80;return `<g transform="translate(${x},${y}) scale(${p})"><rect x="${-w/2+6}" y="-24" width="${w}" height="60" rx="30" fill="${K}"/><rect x="${-w/2}" y="-30" width="${w}" height="60" rx="30" fill="#fff" stroke="${K}" stroke-width="5"/><circle cx="${-w/2+30}" cy="0" r="10" fill="${P.bordo}"/><text x="14" y="11" text-anchor="middle" font-family="Inter" font-weight="900" font-size="29" fill="${K}">${t}</text></g>`;}
+function big(x,y,t,fs,col,p,rot=0){return `<g transform="translate(${x},${y}) rotate(${rot}) scale(${p})"><text text-anchor="middle" font-family="Inter" font-weight="900" font-size="${fs}" fill="${col===MINT?P.sol:col}" stroke="${K}" stroke-width="14" paint-order="stroke" stroke-linejoin="round">${t}</text></g>`;}
+function datum(x,y,main,lab,p,w=700){return `<g transform="translate(${x},${y}) rotate(1.5) scale(${p})"><rect x="${-w/2+12}" y="-98" width="${w}" height="${lab?250:190}" rx="30" fill="${K}"/><rect x="${-w/2}" y="-110" width="${w}" height="${lab?250:190}" rx="30" fill="${P.crema}" stroke="${K}" stroke-width="8"/><rect x="${-w/2}" y="-110" width="${w}" height="26" rx="13" fill="${P.sol}" stroke="${K}" stroke-width="6"/><text y="34" text-anchor="middle" font-family="Inter" font-weight="900" font-size="120" fill="${K}">${main}</text>${lab?`<g transform="translate(0,96)"><rect x="-260" y="-30" width="520" height="62" rx="31" fill="${P.bordo}" stroke="${K}" stroke-width="5"/><text y="12" text-anchor="middle" font-family="Inter" font-weight="900" font-size="32" fill="#fff" letter-spacing="1">${lab}</text></g>`:''}</g>`;}
+function quote(y,name,party,txt,p,lines){return `<g transform="translate(540,${y}) rotate(-1) scale(${p})"><rect x="-438" y="-238" width="900" height="500" rx="34" fill="${K}"/><rect x="-450" y="-250" width="900" height="500" rx="34" fill="${P.crema}" stroke="${K}" stroke-width="8"/><rect x="-450" y="-250" width="900" height="150" rx="34" fill="${P.bordo}" stroke="${K}" stroke-width="8"/><circle cx="-330" cy="-175" r="54" fill="#f2e3cf" stroke="${K}" stroke-width="6"/><circle cx="-330" cy="-192" r="20" fill="#b9a58c"/><path d="M-366,-142 Q-330,-185 -294,-142" fill="#b9a58c"/><text x="-250" y="-188" font-family="Inter" font-weight="900" font-size="48" fill="#fff">${name}</text><text x="-250" y="-140" font-family="Inter" font-weight="700" font-size="30" fill="${P.sol}">${party}</text>${lines.map((l,i)=>`<text x="-380" y="${-10+i*62}" font-family="Inter" font-weight="800" font-size="46" fill="${K}">${l}</text>`).join('')}</g>`;}
+// ---------- scenes ----------
+function steam(x,y,lt){let s='';for(let k=0;k<3;k++){const ph=(lt*1.4+k*0.33)%1;s+=`<circle cx="${x+(k-1)*60+Math.sin(ph*6)*14}" cy="${y-ph*180}" r="${24+ph*30}" fill="#fff" opacity="${0.85*(1-ph)}" stroke="${K}" stroke-width="4"/>`;}return s;}
+function scene(i,lt,t,amp){const sc=S[i];let s='';
+ if(i===0){s+=plate(150,'¿Qué pasó con El Sosneado?','',bo((lt-0.1)/0.4));s+=chr('tano',540,1880,1150,{t,amp});
+   if(lt>2.2)s+=big(540,520,'¿LO VENDIÓ EL ESTADO?',72,'#fff',bo((lt-2.2)/0.3),-4);}
+ if(i===1){s+=big(540,430,'NO.',220,P.sol,bo(lt/0.3),-6);if(lt>0.9)s+=datum(540,780,'1942','SOMINAR · EMPRESA PRIVADA',bo((lt-0.9)/0.35),620);s+=chr('tano',880,1990,470,{t,amp});}
+ if(i===2){s+=`<g transform="translate(540,470) scale(${bo(lt/0.35)})" filter="url(#sh)"><rect x="-240" y="-70" width="480" height="140" rx="20" fill="${P.crema}" stroke="${K}" stroke-width="7"/><text y="20" text-anchor="middle" font-family="Inter" font-weight="900" font-size="60" fill="${K}">SOMINAR</text></g>`;
+   if(lt>0.8)s+=`<path d="M540,560 L540,${560+180*eo((lt-0.8)/0.4)}" stroke="${P.sol}" stroke-width="14" stroke-linecap="round"/>`;
+   s+=tag(540,820,'Joaquín y Santiago Barbera · Grupo Broda',1.35*bo((lt-1.2)/0.3))+tag(540,950,'Martín Varsavsky · empresario',1.35*bo((lt-1.8)/0.3));
+   s+=big(540,1100,'NOVIEMBRE 2026',64,'#fff',bo((lt-2.4)/0.3),-2);s+=chr('tano',880,1990,470,{t,amp});}
+ if(i===3){s+=datum(540,380,'328.000 HA','SAN RAFAEL Y SAN CARLOS',bo((lt-0.2)/0.35),720);s+=chr('tano',880,1990,460,{t,amp});}
+ if(i===4){s+=plate(200,'Paso 2: el debate','',bo(lt/0.35));s+=chr('tano',540,1780,1150,{t,amp,rot:Math.sin(lt*3)*3});}
+ if(i===5){s+=quote(700,'Asambleas ambientales','Organizaciones de Mendoza','',bo(lt/0.4),['Cuestionan que tanta tierra','con fuentes de agua quede','en pocas manos.']);s+=chr('tano',880,1990,470,{t,amp});}
+ if(i===6){s+=quote(700,'Anabel Fernández Sagasti','Senadora · Unión por la Patria','',bo(lt/0.4),['Pedirá informes sobre si','se evadieron los límites a','la propiedad extranjera.']);s+=chr('tano',880,1990,470,{t,amp});}
+ if(i===7){s+=`<g transform="translate(540,420) rotate(-8) scale(${bo(lt/0.3)})"><rect x="-330" y="-70" width="660" height="140" rx="16" fill="none" stroke="#d32f2f" stroke-width="12"/><text y="28" text-anchor="middle" font-family="Inter" font-weight="900" font-size="72" fill="#d32f2f">NO CONFIRMADO</text></g>`+tag(540,560,'Peter Thiel',bo((lt-0.3)/0.3));
+   if(lt>2.0)s+=quote(1000,'Joaquín Barbera','Presidente de Sominar','',bo((lt-2.0)/0.4),['Dice que la conservación','será la prioridad.']).replace('height="500"','height="380"').replace('height="500"','height="380"');
+   s+=chr('tano',880,1990,440,{t,amp});}
+ if(i===8){s+=chr('tano',540,1780,1100,{t,amp});s+=plate(470,'No lo vendió el Estado','pero el debate sigue',bo((lt-0.1)/0.35));
+   [[270,'ESTÁ BIEN','#1f9d55'],[810,'ME PREOCUPA','#c62828']].forEach(([x,tx,col],k)=>{s+=`<g transform="translate(${x},760) scale(${bo((lt-2.2-k*0.3)/0.3)}) rotate(${k?5:-5})" filter="url(#sh)"><rect x="-200" y="-55" width="400" height="110" rx="20" fill="${col}" stroke="${K}" stroke-width="7"/><text y="16" text-anchor="middle" font-family="Inter" font-weight="900" font-size="44" fill="#fff">${tx}</text></g>`;});}
+ if(i===9){s+=`<text x="540" y="930" text-anchor="middle" font-family="Inter" font-weight="900" font-size="80" fill="${P.sol}">@ElDatoCuyano</text><text x="540" y="1010" text-anchor="middle" font-family="Inter" font-weight="700" font-size="36" fill="#cfd3dc">Mendoza, sin vueltas</text>`;}
+ return s;}
+window.render=function(t){
+ let i=S.findIndex(s=>t>=s.s&&t<s.s+s.d);if(i<0)i=S.length-1;const sc=S[i],lt=t-sc.s;
+ const amp=speakAmp(t,sc,lt);
+ const B={rios:bgRios,parque:bgParque,parque2:bgParque2,casa:bgCasa,legis:bgLegis,dark:bgDark,split:bgSplit,end:bgEnd}[sc.bg](t);
+ const z=1.04-0.04*eo(lt/0.4);
+ let s=`<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#1d1a1f" flood-opacity=".35"/></filter></defs><g transform="translate(540,960) scale(${z}) translate(-540,-960)">${B}${scene(i,lt,t,amp)}</g>`;
+ if(lt<0.12&&i>0)s+=`<rect width="1080" height="1920" fill="#fff" opacity="${0.5*(1-lt/0.12)}"/>`;
+ document.getElementById('s').innerHTML=s;
+ // karaoke: show 2 words window
+ let h='';if(sc.w.length&&lt<sc.d-0.2){const wd=(sc.d-0.4)/sc.w.length;const k=Math.min(sc.w.length-1,Math.floor(lt/wd));const a=k%2===0?k:k-1;h=sc.w.slice(a,Math.min(a+2,k+1)).map(w=>/[0-9$%]/.test(w)||w.length>9?`<b>${w}</b>`:w).join(' ');}
+ document.getElementById('sub').innerHTML=h;
+ document.getElementById('src').textContent=sc.src?SRC[sc.src]:'';
+ document.getElementById('wm').style.display=i>=9?'none':'block';
+};
+</script></body></html>
