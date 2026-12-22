@@ -1,0 +1,158 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;background:#000}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden}
+#sub{position:absolute;left:70px;right:70px;top:1300px;text-align:center;font-family:'Inter';font-weight:800;font-size:50px;line-height:1.25;color:#fff;letter-spacing:.5px;
+ text-shadow:0 0 5px #2a1608,3px 3px 0 #2a1608,-3px 3px 0 #2a1608,3px -3px 0 #2a1608,-3px -3px 0 #2a1608,0 6px 14px rgba(0,0,0,.5)}
+#sub b{color:#ffd76a}
+#wm{position:absolute;right:46px;top:44px;font-family:'Inter';font-weight:800;font-size:26px;color:rgba(255,255,255,.75);text-shadow:0 1px 4px rgba(0,0,0,.6)}
+#src{position:absolute;left:40px;right:40px;bottom:40px;text-align:center;font-family:'Inter';font-weight:600;font-size:21px;color:rgba(255,255,255,.85);text-shadow:0 1px 3px #000}
+</style></head><body>
+<div id="st"><svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg><div id="sub"></div><div id="wm">@MendozaEnCriollo</div><div id="src"></div></div>
+<script>
+const K='#2a1608';
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const eo=t=>1-Math.pow(1-cl(t),3);
+const bo=t=>{t=cl(t);const c1=1.7,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2);};
+const C={bordo:'#7a1c2b',crema:'#f6efe0',sol:'#ffd76a',verde:'#2f5d2a',tiza:'#f4f1e6'};
+const SRC={f:'FUENTE: Diario Judicial (25/11/2020) · Vía País (10/12/2020) · Sitio Andino (7/5/2025) · La Izquierda Diario (17/9/2020)',x:'FUENTE: DGE Mendoza · El Sol (30/11/2026) · Sitio Andino (1/12/2026)',t:'FUENTE: posteo de Tadeo García Zalazar · Sitio Andino y El Sol (30/11 y 1/12/2026)',d:'FUENTE: DGE Mendoza · El Sol (30/11/2026)'};
+let S=[{"d": 3.75, "k": [0.6, 1.7], "sub": [[0, "¡ME DIJERON QUE EL METROTRANVÍA NUEVO"], [1.6, "YA TE LLEVA HASTA EL AEROPUERTO!"]]}, {"d": 5.95, "k": [2.18], "sub": [[0.15, "AY, DIOS…", 1], [2.18, "LOS CHUSMERÍOS DE BARRIO.", 1], [4.92, "NO, POCHA.", 1]]}, {"d": 7.4, "k": [2.19], "sub": [[0.18, "DESDE ESTE MIÉRCOLES 23,", 1], [2.19, "EL METROTRANVÍA VA DE ESTACIÓN MENDOZA", 1], [4.5, "HASTA ESTACIÓN BENEGAS, EN GODOY CRUZ.", 1]]}, {"d": 9.6, "k": [0.26, 3.59, 4.5, 5.4, 6.44, 7.67, 8.51], "sub": [[0.26, "SON 5 KILÓMETROS NUEVOS Y SEIS PARADAS:", 1], [3.59, "CHACABUCO, RIVADAVIA, SAN VICENTE,", 1], [6.44, "SAN MARTÍN SUR, TRAPICHE Y BENEGAS.", 1]]}, {"d": 4.5, "k": [], "sub": [[0.31, "OJO: EN ALGUNAS PARADAS NUEVAS", 1], [2.49, "EL PASAJE SE PAGA ARRIBA.", 1]]}, {"d": 8.55, "k": [5.17], "sub": [[0.28, "¿LUJÁN DE CUYO? SEGÚN EL GOBIERNO,", 1], [3.22, "PARA SEPTIEMBRE DE 2027.", 1], [5.17, "¿Y EL AEROPUERTO? ESA OBRA TODAVÍA ESTÁ EN MARCHA.", 1]]}, {"d": 4.85, "k": [2.1], "sub": [[0.29, "ASÍ QUE NO, POCHA:", 1], [2.1, "AL AEROPUERTO TODAVÍA NO LLEGA.", 1]]}, {"d": 1.8, "k": [], "sub": []}];
+let acc=0;S.forEach(s=>{s.s=acc;acc+=s.d;});window.TOTAL=acc;window.SCENES=S.map(s=>({s:s.s,d:s.d}));
+const ENV=[0.031, 0.318, 0.3, 0.547, 0.54, 0.27, 0.314, 0.476, 0.225, 0.221, 0.225, 0.301, 0.358, 0.558, 0.417, 0.639, 1, 1, 0.628, 0.038, 0.104, 0.815, 0.753, 0.856, 0.689, 0.523, 0.62, 0.452, 0.043, 0.341, 0.281, 0.43, 0.381, 0.037, 0.344, 0.302, 0.359, 0.467, 0.498, 0.548, 0.436, 0.694, 0.92, 1, 0.86, 0.575, 0.731, 0.861, 0.829, 0.857, 0.81, 0.767, 0.77, 0.374, 0.77, 0.905, 0.891, 0.579, 0.397, 0.204, 0.174, 1, 0.838, 0.436, 0.335, 0.084, 0.009, 0.048, 1, 1, 0.601, 0.102, 0.108, 1, 1, 1, 0.494, 0.754, 0.634, 0.269, 0.098, 0.01, 0.058, 0.597, 0.662, 0.408, 0.337, 0.47, 0.644, 0.481, 0.722, 0.821, 0.527, 0.079, 0.012, 0.053, 0.353, 0.873, 1, 1, 0.624, 0.485, 0.122, 0.012, 0.002, 0.012, 0.66, 0.597, 0.366, 0.21, 0.158, 0.081, 0.015, 0.002, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
+// ---------- shared defs ----------
+const DEFS=`<defs>
+<linearGradient id="skyW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fa8d8"/><stop offset=".6" stop-color="#bfe0f2"/><stop offset="1" stop-color="#ffe3b8"/></linearGradient>
+<linearGradient id="skyI" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8aa6c8"/><stop offset="1" stop-color="#e3ecf5"/></linearGradient>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2d9b0"/><stop offset="1" stop-color="#d9b386"/></linearGradient>
+<linearGradient id="brick" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e3a46e"/><stop offset=".7" stop-color="#d08a55"/><stop offset="1" stop-color="#a9653a"/></linearGradient>
+<linearGradient id="board" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f5a43"/><stop offset="1" stop-color="#244534"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9824f"/><stop offset="1" stop-color="#8a5a32"/></linearGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c79a6a"/><stop offset="1" stop-color="#9b6f45"/></linearGradient>
+<linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdbfa8"/><stop offset="1" stop-color="#a8977c"/></linearGradient>
+<linearGradient id="ray" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2c8" stop-opacity=".5"/><stop offset="1" stop-color="#fff2c8" stop-opacity="0"/></linearGradient>
+<radialGradient id="tree" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#9ad673"/><stop offset=".6" stop-color="#4f9a3c"/><stop offset="1" stop-color="#2d6324"/></radialGradient>
+<radialGradient id="vig" cx="50%" cy="45%" r="75%"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#2a1608" stop-opacity=".45"/></radialGradient>
+<linearGradient id="gm2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8fbd"/><stop offset="1" stop-color="#a9b6d8"/></linearGradient>
+<linearGradient id="gm1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3cde6"/><stop offset="1" stop-color="#e1e6f2"/></linearGradient>
+<filter id="blur2"><feGaussianBlur stdDeviation="2.5"/></filter><filter id="soft"><feGaussianBlur stdDeviation="10"/></filter>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#2a1608" flood-opacity=".35"/></filter>
+</defs>`;
+function rays(o=1){let s='';for(let i=0;i<4;i++)s+=`<path d="M${-220+i*330},0 L${-60+i*330},0 L${380+i*330},1920 L${220+i*330},1920Z" fill="url(#ray)" opacity="${.5*o}"/>`;return s;}
+function tree(x,y,k){return `<g transform="translate(${x},${y}) scale(${k})"><rect x="-14" y="0" width="28" height="120" fill="#6b4626" stroke="${K}" stroke-width="4"/><circle cx="0" cy="-30" r="110" fill="url(#tree)" stroke="${K}" stroke-width="4"/><circle cx="-45" cy="-75" r="40" fill="#b6e48f" opacity=".45"/></g>`;}
+function cloud(x,y,k){return `<g transform="translate(${x},${y}) scale(${k})"><path d="M-130,30 Q-140,-10 -95,-15 Q-90,-60 -40,-55 Q-10,-95 40,-70 Q90,-80 100,-30 Q150,-25 140,30Z" fill="#fff"/><path d="M-130,30 Q0,48 140,30 Q130,12 90,15 Q0,30 -100,12Z" fill="#dfe9f3"/></g>`;}
+// ---------- backgrounds ----------
+function bgFeria(t){let s=`<rect width="1080" height="1920" fill="url(#skyW)"/>`+cloud((150+t*12)%1300-100,260,1)+cloud((700+t*8)%1300-100,200,.8);
+ s+=`<g filter="url(#blur2)"><rect x="0" y="700" width="1080" height="700" fill="#e9d3ad"/>`;
+ // string lights
+ s+=`<path d="M0,620 Q270,700 540,640 Q810,700 1080,620" fill="none" stroke="${K}" stroke-width="3"/>`;for(let i=0;i<14;i++){const x=i*80+20,y=620+Math.sin(i/13*Math.PI*2)*-30+46;s+=`<circle cx="${x}" cy="${y}" r="9" fill="${['#ffd76a','#ff9b6a','#9be1ff'][i%3]}" opacity="${.7+.3*Math.sin(t*4+i)}"/>`;}
+ [[0,'#7a1c2b'],[360,'#2f5d2a'],[720,'#c77d24']].forEach(([x,c],k)=>{s+=`<g stroke="${K}" stroke-width="5"><rect x="${x+20}" y="820" width="320" height="560" fill="#b98a5a"/>`;
+   for(let j=0;j<8;j++)s+=`<path d="M${x+20+j*40},760 L${x+60+j*40},760 L${x+60+j*40},860 Q${x+40+j*40},890 ${x+20+j*40},860Z" fill="${j%2?C.crema:c}"/>`;
+   s+=`<rect x="${x+10}" y="740" width="340" height="24" fill="#5b3a1e"/>`;
+   for(let r=0;r<2;r++){s+=`<rect x="${x+40}" y="${1010+r*190}" width="280" height="130" fill="url(#wood)"/>`;for(let f=0;f<7;f++)s+=`<circle cx="${x+70+f*38}" cy="${1000+r*190}" r="22" fill="${[['#e74c3c','#f39c12','#27ae60'],['#8e44ad','#e67e22','#c0392b'],['#f1c40f','#2ecc71','#d35400']][k][(f+r)%3]}"/>`;}
+   s+=`</g>`;});
+ s+=`</g><rect x="0" y="1380" width="1080" height="540" fill="url(#stone)"/>`;for(let i=0;i<8;i++)s+=`<path d="M${i*150},1380 L${i*150-120},1920" stroke="#9c8a6f" stroke-width="4"/>`;
+ return s+rays(.8);}
+function bgEscuela(t){let s=`<rect width="1080" height="1920" fill="url(#skyW)"/>`+cloud((200+t*10)%1300-100,240,1)+cloud((800+t*7)%1300-100,330,.7);
+ s+=`<g filter="url(#blur2)" stroke="${K}" stroke-width="5"><rect x="80" y="760" width="920" height="600" fill="url(#brick)"/><path d="M60,760 L540,560 L1020,760Z" fill="#9c4a2c"/><rect x="380" y="640" width="320" height="70" rx="10" fill="${C.crema}"/>`;
+ s+=`</g><text x="540" y="688" text-anchor="middle" font-family="Anton" font-size="44" fill="${K}" filter="url(#blur2)">ESCUELA</text><g filter="url(#blur2)" stroke="${K}" stroke-width="5">`;
+ for(let r=0;r<2;r++)for(let c=0;c<6;c++){if(c===2||c===3){continue;}s+=`<rect x="${130+c*140}" y="${830+r*220}" width="90" height="140" rx="6" fill="#bfe0f2"/><path d="M${175+c*140},${830+r*220} V${970+r*220} M${130+c*140},${900+r*220} H${220+c*140}" stroke-width="4"/>`;}
+ s+=`<rect x="440" y="1080" width="200" height="280" rx="10" fill="#6b3f22"/><rect x="420" y="1060" width="240" height="30" fill="${C.crema}"/>`;
+ s+=`</g><rect x="0" y="1340" width="1080" height="580" fill="url(#stone)"/>`;
+ // mástil + bandera
+ const w=Math.sin(t*3)*12;s+=`<path d="M860,480 V1360" stroke="#9aa0a8" stroke-width="12"/><circle cx="860" cy="476" r="12" fill="#ffd76a" stroke="${K}" stroke-width="4"/><g stroke="${K}" stroke-width="4"><path d="M866,500 Q930,${490+w} 1000,500 L1000,570 Q930,${560-w} 866,570Z" fill="#74acdf"/><path d="M866,523 Q930,${513+w} 1000,523 L1000,547 Q930,${537-w} 866,547Z" fill="#fff" stroke-width="0"/><circle cx="933" cy="535" r="9" fill="#f6b40e" stroke-width="2"/></g>`;
+ s+=tree(110,1280,1.1)+tree(1010,1300,0.9);
+ return s+rays();}
+function bgAula(t,txt){let s=`<rect width="1080" height="1920" fill="url(#wall)"/>`;
+ s+=`<g stroke="${K}" stroke-width="6"><rect x="40" y="300" width="1000" height="560" rx="14" fill="#7a5230"/><rect x="66" y="326" width="948" height="508" rx="8" fill="url(#board)"/></g>`;
+ s+=`<path d="M100,800 Q300,770 500,805" stroke="#ffffff" stroke-opacity=".08" stroke-width="40" fill="none"/>`;
+ if(txt)s+=txt;
+ s+=`<rect x="60" y="860" width="960" height="26" rx="6" fill="#8a5a32" stroke="${K}" stroke-width="4"/><rect x="200" y="852" width="60" height="16" fill="#fff" stroke="${K}" stroke-width="3"/>`;
+ // window light
+ s+=`<path d="M1080,200 L1080,1000 L600,1920 L200,1920Z" fill="url(#ray)" opacity=".4"/>`;
+ s+=`<rect x="0" y="1180" width="1080" height="740" fill="url(#floor)"/>`;
+ for(let i=0;i<3;i++){const x=120+i*330;s+=`<g filter="url(#blur2)" stroke="${K}" stroke-width="5"><rect x="${x}" y="1240" width="250" height="40" rx="6" fill="url(#wood)"/><path d="M${x+20},1280 V1420 M${x+230},1280 V1420" stroke-width="10"/></g>`;}
+ return s;}
+function andes(base){let s='';const pk=[[0,base-200],[110,base-330],[200,base-270],[330,base-460],[420,base-380],[520,base-320],[640,base-500],[720,base-420],[800,base-350],[930,base-440],[1080,base-300]];
+ s+=`<path d="M0,${base} ${pk.map(p=>`L${p[0]},${p[1]-40}`).join(' ')} L1080,${base}Z" fill="url(#gm1)"/>`;
+ s+=`<path d="M0,${base} ${pk.map(p=>`L${p[0]},${p[1]}`).join(' ')} L1080,${base}Z" fill="url(#gm2)"/>`;
+ for(let i=1;i<pk.length-1;i++){const [x,y]=pk[i];if(pk[i-1][1]<y||pk[i+1][1]<y)continue;s+=`<path d="M${x},${y} L${x-70},${y+110} L${x-40},${y+96} L${x-20},${y+130} L${x+10},${y+100} L${x+40},${y+126} L${x+72},${y+100}Z" fill="#fff"/><path d="M${x},${y} L${x+10},${y+100} L${x+40},${y+126} L${x+72},${y+100}Z" fill="#dbe3f3"/><path d="M${x},${y} L${x+40},${base} L${x+140},${base}Z" fill="#5f6f9c" opacity=".35"/>`;}
+ return s;}
+function bgInvierno(t){let s=`<rect width="1080" height="1920" fill="url(#skyI)"/>`+andes(1250);
+ s+=`<path d="M0,1250 Q270,1180 540,1240 Q810,1190 1080,1240 L1080,1920 L0,1920Z" fill="#f4f7fb"/><path d="M0,1400 Q300,1350 600,1410 Q850,1360 1080,1400" stroke="#d5deea" stroke-width="30" fill="none"/>`;
+ for(let i=0;i<70;i++){const x=(i*157+Math.sin(t+i)*30)%1080,y=((i*271)+t*(90+i%5*30))%1920;s+=`<circle cx="${x}" cy="${y}" r="${3+i%4*2}" fill="#fff" opacity=".9"/>`;}
+ return s;}
+function bgEnd(){return `<rect width="1080" height="1920" fill="#1c120c"/>`;}
+// ---------- characters ----------
+const CH={pocha:{src:'pocha.png',w:890,h:1515,talk:1},tadeo:{src:'tadeo.png',w:423,h:990,skin:'#f6c08e',eyes:[[195,246,34,17],[315,242,34,17]]}};
+function amp(t){const f=Math.floor(t*30);const v=(ENV[f]||0)*0.6+(ENV[f-1]||0)*0.4;return v;}
+function pochaFace(t,a){const st=a<0.12?0:(a<0.42?1:2);const bph=(t+1.1)%3.1;const bl=bph<0.16?Math.sin(bph/0.16*Math.PI):0;let o='';
+ if(bl>0.02){[[302,342,58,26],[458,322,48,28]].forEach(([cx,cy,rx,ry],k)=>{const hg=(2*ry+14)*bl;o+=`<clipPath id="pe${k}"><ellipse cx="${cx}" cy="${cy}" rx="${rx+6}" ry="${ry+6}"/></clipPath><g clip-path="url(#pe${k})"><rect x="${cx-rx-10}" y="${cy-ry-8}" width="${2*rx+20}" height="${hg}" fill="#f8b37f"/></g><path d="M${cx-rx},${cy-ry-8+hg} Q${cx},${cy-ry+hg+4} ${cx+rx},${cy-ry-8+hg}" stroke="#2a140a" stroke-width="5" fill="none" opacity="${bl}"/>`;});}
+ if(st<2){o+=`<ellipse cx="410" cy="496" rx="96" ry="60" fill="#f9b584" filter="url(#fe)"/><ellipse cx="410" cy="494" rx="86" ry="50" fill="#f9b584"/>`;
+  if(st===1)o+=`<clipPath id="mC"><ellipse cx="408" cy="492" rx="92" ry="56"/></clipPath><g transform="translate(0,446) scale(1,.5) translate(0,-446)"><g clip-path="url(#mC)"><image href="pocha.png" width="890" height="1515"/></g></g>`;
+  else o+=`<path d="M322,466 Q410,506 498,452" stroke="#c4473a" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M324,466 Q410,500 496,452" stroke="#3a1a10" stroke-width="4" fill="none" stroke-linecap="round"/>`;}
+ return o;}
+function chr(id,x,y,h,o={}){const c=CH[id];const sc=h/c.h;let ov='';
+ if(id==='pocha')ov=pochaFace(o.t,o.mute?0:amp(o.t));
+ else{const bph=(o.t+0.7)%2.8;const bl=bph<0.15?Math.sin(bph/0.15*Math.PI):0;if(bl>0.02)c.eyes.forEach(([cx,cy,rx,ry],k)=>{const hg=(2*ry+8)*bl;ov+=`<clipPath id="${id}e${k}"><ellipse cx="${cx}" cy="${cy}" rx="${rx+3}" ry="${ry+4}"/></clipPath><g clip-path="url(#${id}e${k})"><rect x="${cx-rx-6}" y="${cy-ry-5}" width="${2*rx+12}" height="${hg}" fill="${c.skin}"/><rect x="${cx-rx-6}" y="${cy-ry-5+hg-4}" width="${2*rx+12}" height="5" fill="#3a2416"/></g>`;});}
+ const fl=o.flip?-1:1;const bob=Math.sin(o.t*4.2+(o.ph||0))*0.8;
+ return `<g transform="translate(${x},${y}) rotate(${(o.rot||0)+bob}) scale(${fl*sc},${sc}) translate(${-c.w/2},${-c.h})" filter="url(#sh)"><image href="${c.src}" width="${c.w}" height="${c.h}"/>${ov}</g>`;}
+// ---------- UI kit (Mendoza en Criollo) ----------
+function title(a,b,p){return `<g transform="translate(540,130) scale(${p})" filter="url(#sh)"><g transform="rotate(-2)"><rect x="-430" y="-10" width="860" height="128" rx="10" fill="${C.crema}" stroke="${K}" stroke-width="6"/><rect x="-60" y="-34" width="120" height="44" fill="#f3e2b8" opacity=".85" transform="rotate(-4)"/><text x="0" y="92" text-anchor="middle" font-family="Anton" font-size="84" fill="${K}">${a}</text></g>${b?`<g transform="translate(0,150) rotate(1.5)"><rect x="-300" y="-40" width="600" height="80" rx="8" fill="${C.bordo}" stroke="${K}" stroke-width="6"/><text y="24" text-anchor="middle" font-family="Anton" font-size="54" fill="#fff" letter-spacing="1">${b}</text></g>`:''}</g>`;}
+function paper(x,y,w,h,inner,p,rot=0){return `<g transform="translate(${x},${y}) rotate(${rot}) scale(${p})" filter="url(#sh)"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="18" fill="${C.crema}" stroke="${K}" stroke-width="7"/><rect x="${-50}" y="${-h/2-22}" width="100" height="40" fill="#f3e2b8" opacity=".9" transform="rotate(3)"/>${inner}</g>`;}
+function ribbon(x,y,t,p,col=C.bordo,rot=0,fs=50){const w=t.length*fs*0.52+70;return `<g transform="translate(${x},${y}) rotate(${rot}) scale(${p})" filter="url(#sh)"><path d="M${-w/2-30},-36 L${w/2+30},-36 L${w/2+10},0 L${w/2+30},36 L${-w/2-30},36 L${-w/2-10},0Z" fill="${col}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/><text y="${fs*0.35}" text-anchor="middle" font-family="Anton" font-size="${fs}" fill="#fff">${t}</text></g>`;}
+function cal(x,y,mon,day,sub,p,rot=0){return paper(x,y,460,520,`<path d="M-230,-238 Q-230,-260 -208,-260 L208,-260 Q230,-260 230,-238 L230,-150 L-230,-150Z" fill="${C.bordo}" stroke="${K}" stroke-width="7"/><text y="-185" text-anchor="middle" font-family="Anton" font-size="64" fill="#fff">${mon}</text><text y="90" text-anchor="middle" font-family="Anton" font-size="${day.length>3?150:230}" fill="${K}">${day}</text><text y="200" text-anchor="middle" font-family="Anton" font-size="58" fill="${C.bordo}">${sub}</text><circle cx="-150" cy="-260" r="16" fill="${K}"/><circle cx="150" cy="-260" r="16" fill="${K}"/>`,p,rot);}
+function bubble(x,y,w,lines,p){const h=lines.length*58+70;return `<g transform="translate(${x},${y}) scale(${p})" filter="url(#sh)"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="40" fill="#fff" stroke="${K}" stroke-width="7"/><path d="M60,${h/2-4} L120,${h/2+70} L130,${h/2-4}Z" fill="#fff" stroke="${K}" stroke-width="7" stroke-linejoin="round"/><rect x="62" y="${h/2-12}" width="66" height="14" fill="#fff"/>${lines.map((l,i)=>`<text x="0" y="${-h/2+70+i*58}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="42" fill="${K}">${l}</text>`).join('')}</g>`;}
+function chalk(txt,y,fs,p){return `<text x="540" y="${y}" text-anchor="middle" font-family="Anton" font-size="${fs}" fill="${C.tiza}" opacity="${p}" letter-spacing="2" style="filter:url(#blur2)">${txt}</text><text x="540" y="${y}" text-anchor="middle" font-family="Anton" font-size="${fs}" fill="${C.tiza}" opacity="${p*0.9}" letter-spacing="2">${txt}</text>`;}
+function label(x,y,t,p){const w=t.length*16+50;return `<g transform="translate(${x},${y}) scale(${p})"><rect x="${-w/2}" y="-28" width="${w}" height="56" rx="10" fill="#fff" stroke="${K}" stroke-width="5"/><text y="10" text-anchor="middle" font-family="Inter" font-weight="800" font-size="28" fill="${K}">${t}</text></g>`;}
+// ---------- scenes ----------
+function mag(x,y,p){return `<g transform="translate(${x},${y}) scale(${p}) rotate(-12)" filter="url(#sh)"><circle r="70" fill="#dff3ff" stroke="${K}" stroke-width="12"/><circle r="70" fill="#fff" opacity=".35"/><path d="M50,50 L120,120" stroke="${K}" stroke-width="26" stroke-linecap="round"/><path d="M50,50 L120,120" stroke="#8a5a32" stroke-width="14" stroke-linecap="round"/></g>`;}
+function bgRecinto(t){let s=`<rect width="1080" height="1920" fill="#7b4a2e"/><g filter="url(#blur2)" stroke="${K}" stroke-width="5">`;for(let k=0;k<6;k++)s+=`<rect x="${20+k*178}" y="300" width="150" height="620" rx="8" fill="url(#wood)"/>`;
+ s+=`<rect x="0" y="230" width="1080" height="70" fill="${C.crema}"/>`;for(let r=0;r<3;r++){const y=1000+r*150;s+=`<rect x="${60-r*40}" y="${y}" width="${960+r*80}" height="110" rx="12" fill="#5e3622"/>`;}
+ s+=`</g><rect x="0" y="1450" width="1080" height="470" fill="#9b2232"/>`;const sw=Math.sin(t*1.5)*3;s+=`<g transform="translate(540,0) rotate(${sw})"><path d="M0,0 V110" stroke="${K}" stroke-width="5"/><ellipse cx="0" cy="130" rx="120" ry="34" fill="#e6b84a" stroke="${K}" stroke-width="5"/></g>`;return s+rays(.6);}
+function vote(x,y,name,yes,p){return `<g transform="translate(${x},${y}) scale(${p})" filter="url(#sh)"><rect x="-200" y="-55" width="400" height="110" rx="16" fill="#fff" stroke="${K}" stroke-width="6"/><text x="-170" y="14" font-family="Inter" font-weight="800" font-size="36" fill="${K}">${name}</text><g transform="translate(150,0)"><circle r="36" fill="${yes?'#2e8b57':'#d32f2f'}" stroke="${K}" stroke-width="5"/>${yes?'<path d="M-16,0 L-4,14 L18,-14" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/>':'<path d="M-14,-14 L14,14 M14,-14 L-14,14" stroke="#fff" stroke-width="8" stroke-linecap="round"/>'}</g></g>`;}
+function mag(x,y,p){return `<g transform="translate(${x},${y}) scale(${p}) rotate(-12)" filter="url(#sh)"><circle r="70" fill="#dff3ff" stroke="${K}" stroke-width="12"/><path d="M50,50 L120,120" stroke="${K}" stroke-width="26" stroke-linecap="round"/><path d="M50,50 L120,120" stroke="#8a5a32" stroke-width="14" stroke-linecap="round"/></g>`;}
+function tramC(x,y,k,t){return `<g transform="translate(${x},${y}) scale(${k})" filter="url(#sh)"><g stroke="${K}" stroke-width="7" stroke-linejoin="round">
+<path d="M-430,-210 Q-430,-250 -390,-250 H380 Q440,-250 460,-190 L480,-40 V60 H-430Z" fill="#c8202f"/>
+<rect x="-430" y="-30" width="910" height="44" fill="#8e1420" stroke-width="0"/>
+${[-380,-250,-120,10,140].map(xx=>`<rect x="${xx}" y="-205" width="104" height="120" rx="10" fill="#9fd0e8" stroke-width="5"/>`).join('')}
+<path d="M290,-205 H400 Q440,-205 450,-170 L462,-85 H290Z" fill="#9fd0e8" stroke-width="5"/>
+<circle cx="-300" cy="70" r="36" fill="#3a2a20"/><circle cx="-190" cy="70" r="36" fill="#3a2a20"/><circle cx="250" cy="70" r="36" fill="#3a2a20"/><circle cx="360" cy="70" r="36" fill="#3a2a20"/>
+<path d="M-60,-250 L-20,-330 H80 M-20,-330 L40,-250" stroke="#5a4a3e" stroke-width="8" fill="none"/></g></g>`;}
+function bgVias(t,tx){let s=`<rect width="1080" height="1920" fill="url(#skyW)"/>`+cloud((150+t*12)%1300-100,260,1)+cloud((700+t*8)%1300-100,200,.8)+andes(880);
+ s+=`<rect x="0" y="880" width="1080" height="180" fill="#8fb35a"/>`+tree(110,890,.8)+tree(960,900,.9);
+ s+=`<rect x="0" y="1060" width="1080" height="860" fill="#d9c8a6"/><rect x="0" y="1120" width="1080" height="90" fill="#9a8a72"/>`;
+ for(let i=0;i<20;i++)s+=`<rect x="${i*56}" y="1125" width="26" height="80" fill="#6b4a32"/>`;
+ s+=`<path d="M0,1140 H1080 M0,1190 H1080" stroke="#4a3a30" stroke-width="8"/>`;
+ s+=`<path d="M0,620 Q270,660 540,620 T1080,620" stroke="${K}" stroke-width="3" fill="none"/>`;[150,930].forEach(x=>s+=`<path d="M${x},580 V1120" stroke="#7a6a5a" stroke-width="12"/><path d="M${x},600 H${x+90}" stroke="#7a6a5a" stroke-width="6"/>`);
+ s+=`<g transform="translate(820,780)"><path d="M0,0 V300" stroke="#5a4a3e" stroke-width="12"/><rect x="-90" y="-60" width="180" height="90" rx="12" fill="${C.bordo}" stroke="${K}" stroke-width="6"/><text y="2" text-anchor="middle" font-family="Anton" font-size="40" fill="#fff">PARADA</text></g>`;
+ if(tx!==undefined)s+=tramC(tx,1110,1,t);
+ return s+rays();}
+function scene(i,lt,t){const sc=S[i];const k=sc.k||[];let s='';
+ if(i===0){s+=bgFeria(t)+chr('pocha',600,1960,1260,{t});s+=title('EL CHUSMERÍO DE LA SEMANA','',bo((lt-0.1)/0.4)).replace('font-size="84"','font-size="70"');s+=bubble(300,600,480,['¿EL METRO','AL AEROPUERTO?'],bo((lt-k[0])/0.3));if(lt>k[1])s+=ribbon(560,1180,'¡YA TE LLEVA!',bo((lt-k[1])/0.25),'#d32f2f',-4,56);}
+ if(i===1){s+=`<g style="filter:grayscale(1) sepia(.35) brightness(.8)">${bgFeria(3)}${chr('pocha',600,1960,1260,{t:3,mute:1})}</g><rect width="1080" height="1920" fill="#1c120c" opacity=".35"/>`;s+=ribbon(540,640,'AY, DIOS…',bo((lt-0.1)/0.3),C.bordo,-3,90);if(lt>k[0])s+=paper(540,880,820,170,`<text y="24" text-anchor="middle" font-family="Anton" font-size="66" fill="${K}">LOS CHUSMERÍOS DE BARRIO</text>`,bo((lt-k[0])/0.3),2);s+=mag(860,380,bo((lt-0.4)/0.3));}
+ if(i===2){s+=bgVias(t,-700+eo((lt-0.3)/2.5)*1240)+chr('pocha',940,2050,560,{t,mute:1});s+=cal(300,470,'DICIEMBRE','23','MIÉRCOLES',bo((lt-0.2)/0.4),-4);if(lt>k[0])s+=paper(740,700,560,200,`<text y="-30" text-anchor="middle" font-family="Anton" font-size="48" fill="${K}">ESTACIÓN MENDOZA</text><text y="40" text-anchor="middle" font-family="Anton" font-size="48" fill="${C.bordo}">↓ ESTACIÓN BENEGAS</text>`,bo((lt-k[0])/0.35),2);}
+ if(i===3){s+=bgVias(t*0.4)+chr('pocha',940,2050,560,{t,mute:1});const N=['CHACABUCO','RIVADAVIA','SAN VICENTE','SAN MARTÍN SUR','TRAPICHE','BENEGAS'];
+   s+=paper(500,560,760,700,`<text y="-280" text-anchor="middle" font-family="Anton" font-size="56" fill="${C.bordo}">6 PARADAS NUEVAS</text><path d="M-300,-200 V300" stroke="#d8c7a4" stroke-width="16" stroke-linecap="round"/>${N.map((n,j)=>{const on=lt>k[j+1];return `<g transform="translate(-300,${-190+j*96})"><circle r="${on?22:14}" fill="${on?C.bordo:'#fff'}" stroke="${K}" stroke-width="5"/><text x="50" y="16" font-family="Anton" font-size="48" fill="${on?K:'#c7b79a'}">${n}</text></g>`}).join('')}`,bo((lt-0.1)/0.4),-1.5);
+   if(lt>k[0])s+=ribbon(520,980,'5 KM NUEVOS',bo((lt-k[0])/0.3),'#2e8b57',-3,56);}
+ if(i===4){s+=bgVias(t,520)+chr('pocha',940,2050,560,{t,mute:1});s+=ribbon(540,420,'OJO',bo((lt-0.05)/0.3),'#d32f2f',-3,80);s+=paper(540,640,860,220,`<text y="-24" text-anchor="middle" font-family="Anton" font-size="52" fill="${K}">EN ALGUNAS PARADAS NUEVAS</text><text y="50" text-anchor="middle" font-family="Anton" font-size="62" fill="${C.bordo}">EL PASAJE SE PAGA ARRIBA</text>`,bo((lt-0.4)/0.35),1.5);}
+ if(i===5){s+=bgInvierno(t)+chr('pocha',940,2050,560,{t,mute:1});
+   if(lt>0.1)s+=paper(540,560,820,220,`<text y="-26" text-anchor="middle" font-family="Anton" font-size="62" fill="${K}">LUJÁN DE CUYO</text><text y="52" text-anchor="middle" font-family="Anton" font-size="48" fill="${C.bordo}">SEPTIEMBRE 2027 · SEGÚN EL GOBIERNO</text>`,bo((lt-0.1)/0.35),-2);
+   if(lt>k[0])s+=paper(540,880,820,220,`<text y="-26" text-anchor="middle" font-family="Anton" font-size="62" fill="${K}">AEROPUERTO</text><text y="52" text-anchor="middle" font-family="Anton" font-size="50" fill="${C.bordo}">OBRA EN MARCHA</text>`,bo((lt-k[0])/0.35),2);}
+ if(i===6){s+=bgFeria(t)+chr('pocha',540,1960,1180,{t,mute:1,flip:1,rot:Math.sin(lt*3)*2});s+=ribbon(540,560,'NO, POCHA',bo((lt-0.2)/0.3),C.bordo,-3,70);if(lt>k[0])s+=paper(540,800,820,150,`<text y="24" text-anchor="middle" font-family="Anton" font-size="58" fill="${K}">AL AEROPUERTO, TODAVÍA NO</text>`,bo((lt-k[0])/0.3),2);}
+ if(i===7){s+=bgEnd()+`<text x="540" y="930" text-anchor="middle" font-family="Anton" font-size="84" fill="${C.crema}">@MendozaEnCriollo</text><text x="540" y="1010" text-anchor="middle" font-family="Inter" font-weight="600" font-size="36" fill="#c9b89a">Chismes de barrio, datos de verdad</text>`;}
+ return s;}
+
+window.render=function(t){
+ let i=S.findIndex(s=>t>=s.s&&t<s.s+s.d);if(i<0)i=S.length-1;const sc=S[i],lt=t-sc.s;
+ const z=1.03+lt*0.006;
+ let s=DEFS+`<filter id="fe" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter><g transform="translate(540,960) scale(${z}) translate(-540,-960)">${scene(i,lt,t)}</g><rect width="1080" height="1920" fill="url(#vig)"/>`;
+ if(lt<0.15&&i>0)s+=`<rect width="1080" height="1920" fill="#2a1608" opacity="${0.6*(1-lt/0.15)}"/>`;
+ document.getElementById('s').innerHTML=s;
+ let h='';const subs=sc.sub||[];if(subs.length){let k=0;for(let j=0;j<subs.length;j++)if(lt>=subs[j][0])k=j;h=subs[k][1];if(subs[k][2])h='<i style="color:#ffe6a8;font-style:italic">'+h+'</i>';}
+ document.getElementById('sub').innerHTML=h.replace(/(\d[\d.,]*|MARZO|JULIO|DICIEMBRE|FEBRERO)/g,'<b>$1</b>');
+ document.getElementById('sub').style.display=i===7?'none':'block';
+ document.getElementById('src').textContent='';
+ document.getElementById('wm').style.display=i>=7?'none':'block';
+};
+</script></body></html>
