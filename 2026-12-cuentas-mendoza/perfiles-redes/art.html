@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}svg{display:block}</style></head><body><svg id="s"></svg>
+<script>
+const K='#2a1608',BOR='#7a1c2b',CRE='#f6efe0',SOL='#ffd76a';
+const TK='#1d1a1f',TB='#8c1c3c',TS='#ffc93c',TC='#fff4e0';
+function andes(w,base,c1,c2,snow=true){const n=12;let p=[];for(let i=0;i<=n;i++){p.push([i*w/n,base-[200,330,270,460,380,320,500,420,350,440,300,380,260][i%13]*0.9]);}
+ let s=`<path d="M0,${base} ${p.map(q=>`L${q[0]},${q[1]-40}`).join(' ')} L${w},${base}Z" fill="${c1}"/><path d="M0,${base} ${p.map(q=>`L${q[0]},${q[1]}`).join(' ')} L${w},${base}Z" fill="${c2}"/>`;
+ if(snow)for(let i=1;i<n;i++){const [x,y]=p[i];if(p[i-1][1]<y||p[i+1][1]<y)continue;s+=`<path d="M${x},${y} L${x-60},${y+95} L${x-30},${y+82} L${x-10},${y+110} L${x+15},${y+86} L${x+40},${y+108} L${x+62},${y+86}Z" fill="#fff" opacity=".95"/>`;}
+ return s;}
+function dots(w,h,col,op){let s='';for(let y=0;y<h;y+=34)for(let x=(y/34%2)*17;x<w;x+=34)s+=`<circle cx="${x}" cy="${y}" r="5" fill="${col}" opacity="${op}"/>`;return s;}
+const D={
+pocha_perfil:{w:1080,h:1080,svg:()=>`<defs><radialGradient id="g" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#fff3d6"/><stop offset=".55" stop-color="#ffc98a"/><stop offset="1" stop-color="#e98a5b"/></radialGradient><filter id="sh"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#5a2410" flood-opacity=".4"/></filter><clipPath id="c"><circle cx="540" cy="540" r="500"/></clipPath></defs>
+ <g clip-path="url(#c)"><rect width="1080" height="1080" fill="url(#g)"/>${dots(1080,1080,'#fff',.18)}${andes(1080,1100,'#e6a37a','#c9785a')}<image href="pocha.png" x="${540-890*1.12/2}" y="70" width="${890*1.12}" height="${1515*1.12}" filter="url(#sh)"/></g>
+ <circle cx="540" cy="540" r="512" fill="none" stroke="${BOR}" stroke-width="26"/><circle cx="540" cy="540" r="530" fill="none" stroke="${CRE}" stroke-width="12"/>`},
+tano_perfil:{w:1080,h:1080,svg:()=>`<defs><radialGradient id="g" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#ffe17a"/><stop offset="1" stop-color="#f5a623"/></radialGradient><filter id="sh"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1d1a1f" flood-opacity=".45"/></filter><clipPath id="c"><circle cx="540" cy="540" r="500"/></clipPath></defs>
+ <g clip-path="url(#c)"><rect width="1080" height="1080" fill="url(#g)"/>${dots(1080,1080,TB,.12)}<image href="tano.png" x="${540-841*1.12/2}" y="60" width="${841*1.12}" height="${1512*1.12}" filter="url(#sh)"/></g>
+ <circle cx="540" cy="540" r="512" fill="none" stroke="${TK}" stroke-width="26"/><circle cx="540" cy="540" r="530" fill="none" stroke="${TS}" stroke-width="12"/>`},
+pocha_portada:{w:1640,h:624,svg:()=>`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb36b"/><stop offset=".6" stop-color="#ffd9a0"/><stop offset="1" stop-color="#fff0d2"/></linearGradient><filter id="sh"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#5a2410" flood-opacity=".4"/></filter></defs>
+ <rect width="1640" height="624" fill="url(#sky)"/>${dots(1640,624,'#fff',.15)}${andes(1640,520,'#eab38c','#cf8661')}<rect y="500" width="1640" height="124" fill="#9bb85e"/><path d="M0,500 H1640" stroke="${K}" stroke-width="5"/>
+ ${[120,260,1500].map(x=>`<g transform="translate(${x},500)"><rect x="-10" y="-80" width="20" height="90" fill="#6b4626" stroke="${K}" stroke-width="4"/><circle cx="0" cy="-120" r="70" fill="#5b9a3f" stroke="${K}" stroke-width="5"/></g>`).join('')}
+ <g transform="translate(640,250) rotate(-2)" filter="url(#sh)"><rect x="-480" y="-110" width="960" height="170" rx="14" fill="${CRE}" stroke="${K}" stroke-width="7"/><rect x="-60" y="-132" width="120" height="44" fill="#f3e2b8" transform="rotate(-4)"/><text y="22" text-anchor="middle" font-family="Anton" font-size="112" fill="${K}">MENDOZA EN CRIOLLO</text></g>
+ <g transform="translate(640,395) rotate(1.5)" filter="url(#sh)"><rect x="-400" y="-42" width="800" height="84" rx="10" fill="${BOR}" stroke="${K}" stroke-width="6"/><text y="20" text-anchor="middle" font-family="Anton" font-size="52" fill="#fff" letter-spacing="1">CHISMES DE BARRIO, DATOS DE VERDAD</text></g>
+ <g transform="translate(1180,130) rotate(4)" filter="url(#sh)"><rect x="-130" y="-55" width="260" height="110" rx="40" fill="#fff" stroke="${K}" stroke-width="6"/><path d="M40,52 L90,110 L95,52Z" fill="#fff" stroke="${K}" stroke-width="6" stroke-linejoin="round"/><rect x="42" y="44" width="50" height="12" fill="#fff"/><text y="16" text-anchor="middle" font-family="Inter" font-weight="900" font-size="46" fill="${K}">¿VISTE?</text></g>
+ <image href="pocha.png" x="1130" y="150" width="${890*0.62}" height="${1515*0.62}" filter="url(#sh)"/>`},
+tano_portada:{w:1640,h:624,svg:()=>`<defs><filter id="sh"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#1d1a1f" flood-opacity=".45"/></filter><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4e9fd9"/><stop offset="1" stop-color="#bfe4f7"/></linearGradient></defs>
+ <rect width="1640" height="624" fill="url(#sky)"/>${andes(1640,560,'#a9c3e6','#6f8fc9')}<path d="M0,520 Q820,470 1640,520 V624 H0Z" fill="#8cc560" stroke="${TK}" stroke-width="5"/>
+ ${dots(1640,624,TS,.0)}
+ <g transform="translate(640,290) rotate(-2)"><rect x="-500" y="-120" width="1000" height="230" rx="30" fill="${TK}" transform="translate(12,12)"/><rect x="-500" y="-120" width="1000" height="230" rx="30" fill="${TC}" stroke="${TK}" stroke-width="8"/>
+  <g transform="translate(-460,-120)"><rect x="0" y="-30" width="230" height="54" rx="14" fill="${TB}" stroke="${TK}" stroke-width="6"/><text x="115" y="8" text-anchor="middle" font-family="Inter" font-weight="900" font-size="30" fill="${TS}" letter-spacing="2">EL DATO</text></g>
+  <text y="20" text-anchor="middle" font-family="Inter" font-weight="900" font-size="104" fill="${TK}">EL DATO CUYANO</text>
+  <text y="86" text-anchor="middle" font-family="Inter" font-weight="900" font-size="44" fill="${TB}">MENDOZA, SIN VUELTAS</text></g>
+ <g transform="translate(1250,110) rotate(-6)"><text text-anchor="middle" font-family="Inter" font-weight="900" font-size="64" fill="${TS}" stroke="${TK}" stroke-width="12" paint-order="stroke" stroke-linejoin="round">¡LEAN, CHE!</text></g>
+ <image href="tano.png" x="1130" y="150" width="${841*0.6}" height="${1512*0.6}" filter="url(#sh)"/>`}
+};
+const k=new URLSearchParams(location.search).get('k');const d=D[k];const s=document.getElementById('s');s.setAttribute('width',d.w);s.setAttribute('height',d.h);s.setAttribute('viewBox',`0 0 ${d.w} ${d.h}`);s.innerHTML=d.svg();
+</script></body></html>
