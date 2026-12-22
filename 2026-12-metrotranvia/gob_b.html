@@ -5,10 +5,10 @@
 @font-face{font-family:'REM';src:url('REM-Italic[wght].ttf');font-weight:100 900;font-style:italic}
 html,body{margin:0;background:#000}
 #st{position:relative;width:1080px;height:1920px;overflow:hidden}
-#sub{position:absolute;left:0;right:0;top:1440px;text-align:center}
-#sub span.pill{display:inline-block;max-width:960px;background:#fff;color:#000f9f;font-family:'REM';font-style:italic;font-weight:800;font-size:50px;line-height:1.18;padding:16px 38px 20px;border-radius:44px;box-shadow:0 10px 0 rgba(0,15,159,.25),0 14px 30px rgba(0,0,0,.25);text-transform:uppercase}
+#sub{position:absolute;left:90px;right:150px;top:1420px;text-align:center}
+#sub span.pill{display:inline-block;max-width:840px;background:#fff;color:#000f9f;font-family:'REM';font-style:italic;font-weight:800;font-size:46px;line-height:1.18;padding:16px 38px 20px;border-radius:44px;box-shadow:0 10px 0 rgba(0,15,159,.25),0 14px 30px rgba(0,0,0,.25);text-transform:uppercase}
 #sub b{color:#fff;background:#3cb4e5;border-radius:14px;padding:0 12px;font-weight:900}
-#wm{position:absolute;right:44px;top:120px}
+#wm{position:absolute;right:150px;top:250px}
 #src{position:absolute;left:60px;right:60px;bottom:150px;text-align:center;font-family:'REM';font-weight:600;font-size:22px;color:rgba(255,255,255,.9);text-shadow:0 1px 4px rgba(0,0,40,.9)}
 </style></head><body>
 <div id="st"><svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg><div id="sub"></div><div id="wm"></div><div id="src"></div></div>
@@ -141,8 +141,8 @@ function stopsMap(x,y,p,lt,ks,names,extra){let s=`<g transform="translate(${x},$
  names.forEach((n,j)=>{const on=lt>ks[j];const pp=on?bo((lt-ks[j])/0.3):1;s+=`<g transform="translate(-300,${y0+dy*j})"><circle r="${22*pp}" fill="${on?AZ:'#fff'}" stroke="${K}" stroke-width="5"/><text x="56" y="16" font-family="REM" font-style="italic" font-weight="900" font-size="${j==5?50:44}" fill="${on?AZ:'#b9c2d6'}">${n}</text></g>`;});
  return s+`</g>`;}
 function scene(i,lt,t){let s='';const k=S[i].k||[];
- if(i===0){s+=bgVia(t,-700+eo((lt-0.2)/2.2)*1240);s+=estandarte(95,340,330,t,0)+estandarte(985,340,330,t,1.1);
-   s+=ribbon(540,250,'METROTRANVÍA',bo((lt-0.1)/0.35),AZ,-2,60);
+ if(i===0){s+=bgVia(t,-700+eo((lt-0.2)/2.2)*1240);s+=estandarte(110,430,300,t,0)+estandarte(970,430,300,t,1.1);
+   s+=ribbon(540,410,'METROTRANVÍA',bo((lt-0.1)/0.35),AZ,-2,60);
    s+=`<g transform="translate(540,660) rotate(-3) scale(${bo((lt-0.5)/0.4)})" filter="url(#sh)"><rect x="-200" y="-200" width="400" height="400" rx="26" fill="#fff" stroke="${K}" stroke-width="6"/><rect x="-200" y="-200" width="400" height="100" rx="26" fill="${AZ}"/><text y="-130" text-anchor="middle" font-family="REM" font-weight="900" font-size="48" fill="#fff">DICIEMBRE</text><text y="110" text-anchor="middle" font-family="REM" font-style="italic" font-weight="900" font-size="210" fill="${AZ}">23</text>${tape(0,-200,3)}</g>`;
    if(lt>k[0])s+=pill(540,960,'LLEGA A ESTACIÓN BENEGAS',bo((lt-k[0])/0.3),44,CE,'#fff');}
  if(i===1){s+=bgVia(t*0.5);s+=`<rect width="1080" height="1920" fill="${AZ}" opacity=".18"/>`;
@@ -152,8 +152,8 @@ function scene(i,lt,t){let s='';const k=S[i].k||[];
    s+=polaroid2(540,640,bo((lt-0.15)/0.4)*0.9,-3,lt,'',PH[0]);
    
    const ws=[['LIMPIO',k[0],220],['EFICIENTE',k[1],540],['+ CAPACIDAD',k[2],860]];ws.forEach(([w,tk,x])=>{if(lt>tk)s+=pill(x,1010,w,bo((lt-tk)/0.3),32,[AZ,CE,OR][ws.findIndex(q=>q[0]==w)],'#fff');});
-   s+=ribbon(540,250,'MÁS BARRIOS CONECTADOS',bo((lt-0.05)/0.3),AZ,-2,46);}
- if(i===3){s+=bgBlue(t);s+=ribbon(540,250,'Y ESTO SIGUE',bo((lt-0.05)/0.3),CE,-2,62);
+   s+=ribbon(540,410,'MÁS BARRIOS CONECTADOS',bo((lt-0.05)/0.3),AZ,-2,46);}
+ if(i===3){s+=bgBlue(t);s+=ribbon(540,410,'Y ESTO SIGUE',bo((lt-0.05)/0.3),CE,-2,62);
    const p1=eo((lt-k[0])/1.0),p2=eo((lt-k[2])/1.0);
    s+=`<g transform="translate(540,560)" filter="url(#sh)"><path d="M-380,0 H380" stroke="#fff" stroke-width="18" stroke-linecap="round"/><circle cx="-380" r="34" fill="${CE}" stroke="${K}" stroke-width="5"/><text x="-380" y="90" text-anchor="middle" font-family="REM" font-style="italic" font-weight="900" font-size="38" fill="#fff">BENEGAS</text>
     <path d="M-346,0 H${-346+726*p1}" stroke="${CE}" stroke-width="18" stroke-dasharray="40 22"/></g>`;
