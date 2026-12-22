@@ -1,6 +1,6 @@
 # Respaldo de trabajos con Claude
 
-Copia de seguridad de guiones, descripciones y diseños de los videos. Respaldo del 20/12/2026.
+Copia de seguridad de guiones, descripciones y diseños de los videos. Último respaldo: 21/12/2026.
 
 ## Video institucional · Plan Provincial de Salud 2024-2030
 - `video-salud-plan-provincial/guion-plan-provincial-salud-2024-2030.md`: guion escena por escena, descripciones para publicar y pendientes.

@@ -121,6 +121,9 @@ El crecimiento no va a ser parejo: los primeros meses son lentos y la curva acel
 
 *Chart: Meta por perfil (cada red de cada cuenta) en 2027: 5.000 en junio, 30.000 en diciembre (Metas propuestas para cada una de las 5 cuentas, enero a diciembre 2027)*
 
+Curva objetivo, no proyección: lento al inicio, acelera con pauta y volumen acumulado\
+Fin del primer semestre
+
 ### Cómo usar la pauta en Meta
 
 - Pautar solo lo que ya funcionó orgánico: cada semana, los 2 videos con mejor retención y más envíos de cada cuenta.
