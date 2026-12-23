@@ -19,17 +19,17 @@ R=[
 ('font-style="italic" font-weight="900" font-size="40" fill="#fff">${a}','font-weight="800" font-size="40" fill="'+BUR+'">${a}'),
 ('font-weight="600" font-size="30" fill="#fff" opacity=".75">${b}','font-weight="600" font-size="30" fill="'+INK+'" opacity=".6">${b}'),
 ('stroke="#ffe600" stroke-width="6" opacity="${1-p/1.6}"','stroke="'+RED+'" stroke-width="6" opacity="${1-p/1.6}"'),
-("<g transform=\"translate(-100,-6)\"><rect x=\"-36\" y=\"-22\" width=\"72\" height=\"40\" rx=\"10\" fill=\"${col}\" stroke=\"#fff\" stroke-width=\"3\"/><text y=\"10\" text-anchor=\"middle\" font-weight=\"900\" font-size=\"28\" fill=\"${col=='#ffe600'?'#0b1230':'#fff'}\">${num}</text></g>",
- "<g transform=\"translate(-112,0)\" filter=\"url(#ts)\"><rect x=\"-40\" y=\"-30\" width=\"80\" height=\"60\" rx=\"6\" fill=\"#fff\" stroke=\""+INK+"\" stroke-width=\"4\"/><rect x=\"-40\" y=\"-30\" width=\"80\" height=\"20\" rx=\"6\" fill=\"${col}\"/><rect x=\"-40\" y=\"-16\" width=\"80\" height=\"6\" fill=\"${col}\"/><text y=\"24\" text-anchor=\"middle\" font-weight=\"900\" font-size=\"28\" fill=\""+INK+"\">${num}</text></g>"),
-("tramAt(x3,y3,'103','#ffe600')","tramAt(x3,y3,'103','"+BLU+"')"),
-("'101','#e3262f'","'101','"+RED+"'"),
+("<g transform=\"translate(${100*side},-6)\" opacity=\"${tagO}\"><rect x=\"-36\" y=\"-22\" width=\"72\" height=\"40\" rx=\"10\" fill=\"${col}\" stroke=\"#fff\" stroke-width=\"3\"/><text y=\"10\" text-anchor=\"middle\" font-weight=\"900\" font-size=\"28\" fill=\"${col=='#ffe600'?'#0b1230':'#fff'}\">${num}</text></g>",
+ "<g transform=\"translate(${112*side},0)\" opacity=\"${tagO}\" filter=\"url(#ts)\"><rect x=\"-40\" y=\"-30\" width=\"80\" height=\"60\" rx=\"6\" fill=\"#fff\" stroke=\""+INK+"\" stroke-width=\"4\"/><rect x=\"-40\" y=\"-30\" width=\"80\" height=\"20\" rx=\"6\" fill=\"${col}\"/><rect x=\"-40\" y=\"-16\" width=\"80\" height=\"6\" fill=\"${col}\"/><text y=\"24\" text-anchor=\"middle\" font-weight=\"900\" font-size=\"28\" fill=\""+INK+"\">${num}</text></g>"),
+("badge(860,1170,'101','#e3262f'","badge(860,1170,'101','"+RED+"'"),("C3='#ffe600'","C3='"+BLU+"'"),("C1='#e3262f'","C1='"+RED+"'"),
+
 ("return `<g transform=\"translate(${x},${y}) scale(${s})\"><rect x=\"-56\" y=\"-34\" width=\"112\" height=\"68\" rx=\"14\" fill=\"${col}\"/><text y=\"18\" text-anchor=\"middle\" font-weight=\"900\" font-size=\"46\" fill=\"${txt}\">${n}</text></g>`;}",
  "return `<g transform=\"translate(${x},${y}) scale(${s})\"><rect x=\"-54\" y=\"-44\" width=\"108\" height=\"88\" rx=\"8\" fill=\"#fff\" stroke=\""+INK+"\" stroke-width=\"5\"/><rect x=\"-54\" y=\"-44\" width=\"108\" height=\"30\" rx=\"8\" fill=\"${col}\"/><rect x=\"-54\" y=\"-24\" width=\"108\" height=\"10\" fill=\"${col}\"/><text y=\"34\" text-anchor=\"middle\" font-weight=\"900\" font-size=\"44\" fill=\""+INK+"\">${n}</text></g>`;}"),
 ("badge(240,1170,'103','#ffe600',(T-26.3)/0.35,'#0b1230')","badge(240,1170,'103','"+BLU+"',(T-26.3)/0.35)"),
 ("function pill(txt,p,col='#ffe600',fg='#0b1230')","function pill(txt,p,col='"+BUR+"',fg='#fff')"),
 ('font-style="italic" font-weight="900" font-size="40" fill="${fg}">${txt}','font-weight="800" font-size="38" fill="${fg}">${txt}'),
 ("pill('PODÉS BAJARTE EN',(T-43.8)/0.3,'#fff')","pill('PODÉS BAJARTE EN',(T-43.8)/0.3)"),
-("pill('Y COMBINAR CON EL 101',(T-47.2)/0.3,'#e3262f','#fff')","pill('Y COMBINAR CON EL 101',(T-47.2)/0.3,'"+RED+"','#fff')"),
+("pill('Y COMBINAR CON EL 101',(T-49.40)/0.3,'#e3262f','#fff')","pill('Y COMBINAR CON EL 101',(T-49.40)/0.3,'"+RED+"','#fff')"),
 ]
 for a,b in R:
   assert a in s,a[:90]; s=s.replace(a,b)
