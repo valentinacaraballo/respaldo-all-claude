@@ -1,6 +1,6 @@
 # Respaldo de trabajos con Claude
 
-Copia de seguridad de guiones, descripciones y diseños de los videos. Último respaldo: 21/12/2026.
+Copia de seguridad de guiones, descripciones y diseños de los videos. Último respaldo: 22/12/2026.
 
 ## Video institucional · Plan Provincial de Salud 2024-2030
 - `video-salud-plan-provincial/guion-plan-provincial-salud-2024-2030.md`: guion escena por escena, descripciones para publicar y pendientes.
@@ -10,5 +10,8 @@ Copia de seguridad de guiones, descripciones y diseños de los videos. Último r
 - `cuentas-redes-gobierno/guia-de-estilo-cuentas-explicativas.md`: guía de estilo.
 - `cuentas-redes-gobierno/cuanta-plata-mendoza/`: identidad visual, las 4 pantallas del video 1 y su guion (`guion-video-1-uva.md`).
 - `cuentas-redes-gobierno/otras-4-cuentas/`: identidad y personajes de Qué Onda Mendoza, Mapa Mendoza, Hecho en Mendoza y Arrancá Mendoza.
+
+## Presupuesto NDSocial · Neuquén
+- `presupuesto-ndsocial-neuquen/`: diseños A4 del presupuesto. `Main`, `Modulo1`, `Modulo2` y `Total` son la propuesta para Neuquén; `Anual1` a `Anual5` son la propuesta anual para Mendoza; `Plantilla` es un presupuesto en blanco.
 
 Los archivos `.dc.html` son el código de los diseños de Claude.
