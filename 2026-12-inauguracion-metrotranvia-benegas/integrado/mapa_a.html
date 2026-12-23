@@ -1,0 +1,135 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:M;src:url(/usr/share/fonts/truetype/google-fonts/ofl/montserrat/Montserrat-Italic[wght].ttf);font-style:italic;font-weight:100 900}
+@font-face{font-family:M;src:url(/usr/share/fonts/truetype/google-fonts/ofl/montserrat/Montserrat[wght].ttf);font-style:normal;font-weight:100 900}
+html,body{margin:0;background:transparent;width:1080px;height:1920px;overflow:hidden}
+svg{position:absolute;left:0;top:0}text{font-family:M}
+</style></head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+<filter id="ts" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#000" flood-opacity=".5"/></filter>
+<filter id="gw" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+<g id="tram">
+ <ellipse cx="0" cy="30" rx="56" ry="7" fill="#000" opacity=".35"/>
+ <path d="M-14,-30 L0,-46 L14,-30 M-22,-46 H22" stroke="#e8ecf5" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <rect x="-56" y="-30" width="112" height="54" rx="14" fill="#d8202c" stroke="#fff" stroke-width="4"/>
+ <rect x="-46" y="-20" width="20" height="18" rx="5" fill="#eaf4ff"/><rect x="-20" y="-20" width="18" height="18" rx="5" fill="#eaf4ff"/>
+ <rect x="4" y="-20" width="18" height="18" rx="5" fill="#eaf4ff"/><rect x="28" y="-20" width="20" height="18" rx="5" fill="#eaf4ff"/>
+ <rect x="-54" y="8" width="108" height="6" fill="#8e0f19"/>
+ <circle cx="-34" cy="26" r="7" fill="#1b2340" stroke="#fff" stroke-width="3"/><circle cx="34" cy="26" r="7" fill="#1b2340" stroke="#fff" stroke-width="3"/>
+</g>
+</defs>
+<g id="bg"></g><g transform="translate(0,60)">
+<g id="title" filter="url(#ts)"></g>
+<path id="b101" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="14" stroke-linecap="round"/>
+<path id="b103" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="14" stroke-linecap="round"/>
+<path id="p101" fill="none" stroke="#e3262f" stroke-width="14" stroke-linecap="round"/>
+<path id="p103" fill="none" stroke="#ffe600" stroke-width="14" stroke-linecap="round"/>
+<g id="dots"></g><g id="st"></g><g id="ends"></g><g id="fx"></g><g id="tr"></g><g id="tag" filter="url(#ts)"></g><g id="cap" filter="url(#ts)"></g></g>
+</svg>
+<script>
+const BG=!location.hash.includes('alpha');
+const Y=[560,650,740,830,920],NAMES=['Estación Mendoza','Belgrano','Pedro Molina','25 de Mayo','Pellegrini'];
+const XA=414,XB=446,XT=430,Y0=470;
+const D101=`M${XB},${Y0} V${Y[4]} C${XB},1010 600,1050 680,1140 L800,1330`;
+const D103=`M${XA},${Y0} V${Y[4]} C${XA},1050 360,1130 360,1210 V1330`;
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+['b101','p101'].forEach(i=>$(i).setAttribute('d',D101));['b103','p103'].forEach(i=>$(i).setAttribute('d',D103));
+const L101=$('p101').getTotalLength(),L103=$('p103').getTotalLength(),LT=Y[4]-Y0;
+// caminos del tranvía (centro, sin el desplazamiento de vía)
+function mk(d){const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.style.display='none';$('s').appendChild(p);return [p,p.getTotalLength()];}
+const [P1,L1]=mk(`M${XT},${Y[4]} C${XT},1010 600,1050 680,1140 L800,1330`);   // Pellegrini -> Gutiérrez
+const [P3,L3]=mk(`M${XT},${Y[4]} C${XT},1050 360,1130 360,1210 V1330`);        // Pellegrini -> Benegas
+let SEP1=0.2,SEP3=0.2;
+const cl=x=>Math.max(0,Math.min(1,x)),eo=x=>{x=cl(x);return 1-Math.pow(1-x,3)},eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const bo=x=>{x=cl(x);const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// fondo
+if(BG){let g=`<linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1d55"/><stop offset="1" stop-color="#050b25"/></linearGradient><rect width="1080" height="1920" fill="url(#gr)"/>`;
+ for(let i=-20;i<40;i++)g+=`<path d="M${i*90},0 l-700,1920" stroke="#fff" stroke-opacity=".035" stroke-width="2"/><path d="M${i*90-800},0 l1100,1920" stroke="#fff" stroke-opacity=".025" stroke-width="2"/>`;
+ $('bg').innerHTML=g;}
+// paradas intermedias (sin nombre): 103 -> Chacabuco, Rivadavia, San Vicente, San Martín Sur, Trapiche; 101 -> 10 paradas hasta Gutiérrez
+function midDots(path,len,n){let s='';const a=LT;for(let i=1;i<=n;i++){const pt=path.getPointAtLength(a+(len-a)*i/(n+1));s+=`<circle cx="${pt.x}" cy="${pt.y}" r="9" fill="#fff" stroke="#0b1230" stroke-width="4"/>`;}return s;}
+const DOTS=midDots($('p101'),L101,10)+midDots($('p103'),L103,5);
+function title(a,b,p){if(p<=0)return '';const o=eo(p),dx=(1-o)*-40;
+ return `<g opacity="${o}" transform="translate(${dx},0)"><text x="140" y="300" font-style="italic" font-weight="900" font-size="76" fill="#ffe600">${a}</text>${b?`<text x="300" y="386" font-style="italic" font-weight="900" font-size="76" fill="#ffe600">${b}</text>`:''}</g>`;}
+function tramAt(x,y,num,col,op=1,tagO=1,side=-1){return `<g transform="translate(${x},${y-14})" opacity="${op}"><use href="#tram"/>${num?`<g transform="translate(${100*side},-6)" opacity="${tagO}"><rect x="-36" y="-22" width="72" height="40" rx="10" fill="${col}" stroke="#fff" stroke-width="3"/><text y="10" text-anchor="middle" font-weight="900" font-size="28" fill="${col=='#ffe600'?'#0b1230':'#fff'}">${num}</text></g>`:''}</g>`;}
+function pw(T,K){if(T<=K[0][0])return K[0][1];for(let i=0;i<K.length-1;i++)if(T<K[i+1][0]){const r=eio((T-K[i][0])/(K[i+1][0]-K[i][0]));return K[i][1]+(K[i+1][1]-K[i][1])*r;}return K[K.length-1][1];}
+function on(P,L,u){const pt=P.getPointAtLength(cl(u)*L);return [pt.x,pt.y];}
+function badge(x,y,n,col,p,txt='#fff'){if(p<=0)return '';const s=bo(p);return `<g transform="translate(${x},${y}) scale(${s})"><rect x="-56" y="-34" width="112" height="68" rx="14" fill="${col}"/><text y="18" text-anchor="middle" font-weight="900" font-size="46" fill="${txt}">${n}</text></g>`;}
+function endLabel(x,a,b,p){if(p<=0)return '';const o=eo(p);return `<g opacity="${o}"><circle cx="${x}" cy="1330" r="${16+6*bo(p)}" fill="#0b1230" stroke="#fff" stroke-width="7"/><g transform="translate(${x},${1330+(1-o)*20})" filter="url(#ts)"><text y="68" text-anchor="middle" font-style="italic" font-weight="900" font-size="40" fill="#fff">${a}</text><text y="108" text-anchor="middle" font-weight="600" font-size="30" fill="#fff" opacity=".75">${b}</text></g></g>`;}
+function pill(txt,p,col='#ffe600',fg='#0b1230'){if(p<=0)return '';const s=bo(p),w=txt.length*25+70;return `<g transform="translate(540,1505) scale(${s})"><rect x="${-w/2}" y="-40" width="${w}" height="80" rx="40" fill="${col}"/><text y="14" text-anchor="middle" font-style="italic" font-weight="900" font-size="40" fill="${fg}">${txt}</text></g>`;}
+function ring(x,y,p){if(p<=0||p>=1.6)return '';const r=20+40*eo(p/1.6);return `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#ffe600" stroke-width="6" opacity="${1-p/1.6}"/>`;}
+const ST_ON=[11.8,13.62,14.44,15.44,16.94];         // la voz nombra cada estación (ida)
+const TR_ON=[47.64,46.58,45.54,44.56];           // vuelta: Est. Mendoza, Pedro Molina, 25 de Mayo, Pellegrini (bajate en...)
+const XF={4:44.56,3:45.54,2:46.58,1:47.38,0:48.18};      // estaciones de combinación, índice -> tiempo
+(function(){for(let u=0.02;u<0.9;u+=0.005){const a=P1.getPointAtLength(u*L1),b=P3.getPointAtLength(u*L3);if(a.x-b.x>=130){SEP1=u;SEP3=u;break;}}})();
+window.render=function(T){
+ const draw=eio((T-0.3)/2.2);
+ $('p101').style.strokeDasharray=L101;$('p101').style.strokeDashoffset=L101*(1-draw);
+ $('p103').style.strokeDasharray=L103;$('p103').style.strokeDashoffset=L103*(1-draw);
+ const dimB=(T>7&&T<17.7)?0.35:1;  // en el tramo compartido se apagan las ramas
+ $('dots').innerHTML=T>2.4?`<g opacity="${eo((T-2.4)/0.6)*dimB}">${DOTS}</g>`:'';
+ // títulos (todo sale del audio)
+ let t='';
+ if(T<6.9)t=title('AHORA PODÉS','COMBINAR',(T-0.1)/0.5);
+ else if(T<17.7)t=title('5 ESTACIONES','COMPARTIDAS',(T-7)/0.5);
+ else if(T<30)t=title('CADA SERVICIO,','SU RECORRIDO',(T-17.8)/0.5);
+ else if(T<34.9)t=title('¿Y SI NECESITÁS','COMBINAR?',(T-30)/0.5);
+ else if(T<39.4)t=title('A LA VUELTA','',(T-34.9)/0.5);
+ else t=title('¿VENÍS DESDE','BENEGAS?',(T-39.5)/0.5);
+ $('title').innerHTML=t;
+ // estaciones del tramo compartido
+ let s='';
+ NAMES.forEach((n,j)=>{const p=eo((T-0.8-j*0.18)/0.4);if(p<=0)return;
+  let lit=false,hot=false;
+  if(T>7&&T<17.7){lit=T>ST_ON[j];hot=lit&&T-ST_ON[j]<1.2;}
+  if(T>=35&&T<39.4&&j===4){lit=T>37.6;hot=lit;}
+  if(T>=44.3&&XF[j]!==undefined){lit=T>XF[j];hot=lit;}
+  const dim=(T>7&&T<17.7&&!lit)||(T>=44.3&&XF[j]===undefined);
+  s+=`<g opacity="${p}"><rect x="${XA-24}" y="${Y[j]-18}" width="${XB-XA+48}" height="36" rx="18" fill="${hot?'#ffe600':'#fff'}" stroke="#0b1230" stroke-width="5"/>
+  <text x="500" y="${Y[j]+14}" font-weight="${lit?800:600}" font-size="${lit?42:38}" fill="${lit?'#ffe600':'#fff'}" opacity="${dim?0.5:1}" filter="url(#ts)">${n}</text></g>`;});
+ $('st').innerHTML=s;
+ $('ends').innerHTML=endLabel(800,'GUTIÉRREZ','Maipú',(T-2.1)/0.5)+endLabel(360,'EST. BENEGAS','Godoy Cruz',(T-3.7)/0.5);
+ // efectos (anillos al encender estaciones)
+ let fx='';
+ if(T>7&&T<17.7)ST_ON.forEach((a,j)=>fx+=ring(XT,Y[j],T-a));
+ if(T>2.1&&T<4)fx+=ring(800,1330,T-2.1);if(T>3.7&&T<5.6)fx+=ring(360,1330,T-3.7);
+ if(T>37.6&&T<39.4)fx+=ring(XT,Y[4],T-37.6);
+ if(T>=44.3)Object.entries(XF).forEach(([j,a])=>fx+=ring(XT,Y[+j],T-a));
+ $('fx').innerHTML=fx;
+ // tranvías
+ let tr='';const C1='#e3262f',C3='#ffe600',S1=SEP1,S3=SEP3;
+ if(T>=7&&T<18.0){ // un tranvía; llega a cada parada cuando la voz la nombra
+   const y=pw(T,[[7,Y[0]],[11.8,Y[0]],[13.62,Y[1]],[14.44,Y[2]],[15.44,Y[3]],[16.94,Y[4]]]);
+   tr+=tramAt(XT,y,'','',eo((T-7)/0.4));}
+ else if(T>=18.0&&T<35.0){ // se abre en dos y cada uno sigue su recorrido
+   const sp=eio((T-18.0)/1.1);
+   const u1=T<21.7?S1*sp:S1+(1-S1)*eio((T-21.7)/3.6);
+   const u3=T<26.3?S3*sp:S3+(1-S3)*eio((T-26.3)/3.4);
+   const tg=eo((T-18.4)/0.4)*(1-eo((T-34.3)/0.5));
+   const [x3,y3]=on(P3,L3,u3),[x1,y1]=on(P1,L1,u1);
+   tr+=tramAt(x3,y3,'103',C3,eo((T-18.0)/0.5),tg)+tramAt(x1,y1,'101',C1,1,tg,1);}
+ else if(T>=35.0&&T<40.0){ // a la vuelta se encuentran en Pellegrini
+   const k=eio((T-35.1)/2.7),u1=1-(1-S1)*k,u3=1-(1-S3)*k,f=1-eo((T-39.5)/0.4);
+   const [x3,y3]=on(P3,L3,u3),[x1,y1]=on(P1,L1,u1);tr+=tramAt(x3,y3,'','',f)+tramAt(x1,y1,'','',f);}
+ if(T>=39.8&&T<49.9){ // viene desde Benegas y pasa por cada parada cuando la voz la nombra
+   const f=eo((T-39.8)/0.4)*(1-eo((T-49.3)/0.6));
+   if(T<44.56){const [x,y]=on(P3,L3,1-eio((T-40.2)/4.36));tr+=tramAt(x,y,'','',f);}
+   else tr+=tramAt(XT,pw(T,[[44.56,Y[4]],[45.54,Y[3]],[46.58,Y[2]],[47.38,Y[1]],[48.18,Y[0]]]),'','',f);}
+ if(T>=49.32){ // y combinás con el 101
+   const u=eio((T-49.5)/2.9),LT2=Y[4]-Y[0],tot=LT2+L1*0.7,d=u*tot;
+   const op=eo((T-49.32)/0.35);
+   if(d<LT2)tr+=tramAt(XT,Y[0]+d,'101',C1,op);else{const [x,y]=on(P1,L1,(d-LT2)/L1);tr+=tramAt(x,y,'101',C1,op);}}
+ $('tr').innerHTML=tr;
+ let g='';
+ if(T>21.7)g+=badge(860,1170,'101','#e3262f',(T-21.7)/0.35);
+ if(T>26.3)g+=badge(240,1170,'103','#ffe600',(T-26.3)/0.35,'#0b1230');
+ $('tag').innerHTML=g;
+ let c='';
+ if(T>=33.5&&T<34.9)c=pill('ES MUY SENCILLO',(T-33.58)/0.3);
+ else if(T>=37.6&&T<39.4)c=pill('SE ENCUENTRAN EN PELLEGRINI',(T-37.7)/0.3);
+ else if(T>=44.3&&T<49.32)c=pill('PODÉS BAJARTE EN',(T-43.8)/0.3,'#fff');
+ else if(T>=49.32)c=pill('Y COMBINAR CON EL 101',(T-49.40)/0.3,'#e3262f','#fff');
+ $('cap').innerHTML=c;
+};
+render(0);
+</script></body></html>
