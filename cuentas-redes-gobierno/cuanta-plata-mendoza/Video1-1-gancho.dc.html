@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Video 1 · Gancho</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+a{color:#F4EFE1}a:hover{color:#E8A317}
+</style>
+</helmet>
+<div style="width: 540px; height: 960px; position: relative; overflow: hidden; background: #12392B; color: #F4EFE1">
+  <div data-picture-slot style="position: absolute; inset: 0; background: #2C4A3C; display: flex; align-items: center; justify-content: center; color: #A9B8AE; font-size: 14px">Foto Prensa Mendoza: cosechadores con tachos en la viña</div>
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 640px; background: rgba(18,57,43,.88)"></div>
+
+  <div style="position: absolute; left: 32px; top: 112px; width: 64px; height: 64px; border-radius: 50%; border: 2.5px solid #F4EFE1; display: flex; align-items: center; justify-content: center; transform: rotate(-12deg)">
+    <span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 24px">MZA</span>
+  </div>
+
+  <div style="position: absolute; left: 32px; right: 80px; bottom: 230px; display: flex; flex-direction: column; gap: 18px">
+    <span style="align-self: flex-start; background: #E8A317; color: #16130E; font-weight: 700; font-size: 14px; letter-spacing: 2px; padding: 5px 10px">COSECHA 2026</span>
+    <h1 style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 74px; line-height: .92; text-transform: uppercase">¿Cuánta uva salió de Mendoza este año?</h1>
+    <span style="align-self: flex-start; background: #F4EFE1; color: #16130E; font-weight: 700; font-size: 20px; padding: 5px 10px; transform: rotate(-1.5deg); box-shadow: 3px 3px 0 #16130E">¿sabés cuánta uva se cosechó?</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":540,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
