@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:.5});
+for(const a of process.argv.slice(2)){const [v,t]=a.split('@');await p.goto('file://'+__dirname+`/out/${v}/video.html`);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);await p.evaluate(t=>render(t),+t);await p.screenshot({path:`u_${v}_${t}.png`});}await b.close();})();
