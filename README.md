@@ -1,6 +1,6 @@
 # Respaldo de trabajos con Claude
 
-Copia de seguridad de guiones, descripciones y diseños de los videos. Último respaldo: 22/12/2026.
+Copia de seguridad de guiones, descripciones y diseños de los videos. Último respaldo: 29/12/2026.
 
 ## Video institucional · Plan Provincial de Salud 2024-2030
 - `video-salud-plan-provincial/guion-plan-provincial-salud-2024-2030.md`: guion escena por escena, descripciones para publicar y pendientes.
@@ -21,4 +21,6 @@ Los archivos `.dc.html` son el código de los diseños de Claude.
 - `2026-12-gobierno-salud-dibujos/`, `2026-12-metrotranvia/`, `2026-12-metrotranvia-stm-combinaciones/`: institucional dibujo.
 - `2026-12-inauguracion-metrotranvia-benegas/`: estilo videos Alfred.
 - `2026-12-ejemplos-neuquen/`: ejemplos Pocha y Tano para Neuquén.
+- `2026-12-pocha-tano-diciembre/`: 32 videos Pocha y Tano de fin de diciembre (armado, voces y videos).
+  - `guiones-mendoza-fin-de-diciembre.md`: los guiones de los 32 videos (16 temas contados por la Pocha y por el Tano), con fuentes.
 - `skills/`: skills de los 4 estilos.
